@@ -69,6 +69,6 @@ python -m unittest discover -s tests
 
 网页测试另需 Node、Playwright 和 Chrome，运行方法写在 `tests/*.cjs` 开头。
 
-## 字体
+## 许可
 
-内嵌的 [Noto Sans SC](papermotion/fonts/OFL.txt) 子集和 [Instrument Sans](papermotion/web/InstrumentSans-OFL.txt) 使用 SIL Open Font License。
+程序、文档和画稿使用 [MIT 许可](LICENSE)。内嵌的 [Noto Sans SC](papermotion/fonts/OFL.txt) 子集和 [Instrument Sans](papermotion/web/InstrumentSans-OFL.txt) 仍按 SIL Open Font License 授权。
