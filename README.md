@@ -13,6 +13,8 @@
 需要 Python 3.11 或更新版本。
 
 ~~~bash
+git clone https://github.com/Kihara-Ri/paper-motion-kit.git
+cd paper-motion-kit
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
