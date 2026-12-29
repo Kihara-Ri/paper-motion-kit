@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "camera-shutter",
+  "title": "相机快门抽拉卡",
+  "profile": "../../profiles/existing-red-sleeve.json",
+  "preview_focus_mm": [79, 38, 39, 37],
+  "animation": {
+    "type": "frames",
+    "files": ["closed-art.webp", "open-art.webp"],
+    "labels": ["快门闭合", "快门打开 · 鸢尾花"]
+  }
+}

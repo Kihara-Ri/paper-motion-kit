@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "camera-shutter",
+  "title": "相机 · 四帧快门抽拉卡",
+  "preview_alias": "single-layer",
+  "profile": "../../profiles/camera-four-frame.json",
+  "preview_focus_mm": [68.35, 26.2, 62, 62],
+  "animation": {
+    "type": "shutter-frames",
+    "artwork": "open-art.webp",
+    "blade_grain": "blade-grain.png",
+    "source_lens_mm": [97.5, 56.45, 14.05, 14.3],
+    "lens_mm": [99.35, 57.2, 20.2, 20.56]
+  }
+}

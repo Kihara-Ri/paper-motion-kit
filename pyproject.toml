@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paper-motion-kit"
+version = "0.3.0"
+description = "Turn a few drawings into a printable barrier-grid animation card, with a local web studio"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["Pillow>=10", "numpy>=1.26", "reportlab>=4"]
+
+[project.optional-dependencies]
+test = ["PyMuPDF>=1.26"]
+quality = ["torch>=2.3", "h5py>=3.10", "scipy>=1.11"]
+
+[project.scripts]
+papermotion = "papermotion.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["papermotion*"]
+
+[tool.setuptools.package-data]
+papermotion = ["studio/*", "studio/cards/*", "fonts/*.ttf", "fonts/OFL.txt", "web/*.html", "web/*.css", "web/*.js", "web/*.woff", "web/*OFL.txt"]
+
+

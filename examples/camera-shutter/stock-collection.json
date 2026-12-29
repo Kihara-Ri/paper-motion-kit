@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "stock-print-collection",
+  "title": "栅窗里的纸上动画",
+  "preview_alias": "print-studio",
+  "profile": "../../profiles/existing-red-sleeve.json",
+  "animation": {
+    "type": "stock-collection",
+    "layout": "scanimation",
+    "camera": "wide-slit-radial.json"
+  }
+}

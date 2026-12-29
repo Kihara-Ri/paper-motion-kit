@@ -1,0 +1,53 @@
+{
+  "outputs": {
+    "source-04": "source-04.png",
+    "source-05": "source-05.png",
+    "source-01": "source-01.png",
+    "source-00": "source-00.png",
+    "source-02": "source-02.png",
+    "source-03": "source-03.png",
+    "studio": "studio.json",
+    "studio-2L": "studio-2L.pdf",
+    "interlaced": "interlaced.png",
+    "mask1": "mask1.png",
+    "mask2": "mask2.png",
+    "studio-A4": "studio-A4.pdf"
+  },
+  "project": "Optical Studio",
+  "mechanism": "studio",
+  "profile": {
+    "mode": "view-rotate",
+    "width": 145,
+    "height": 105,
+    "count": 3,
+    "pitch": 3,
+    "opening": 0.7,
+    "angle": 0,
+    "phase": 0,
+    "cycles": 12,
+    "fov": 24,
+    "gap": 10,
+    "distance": 360,
+    "secondPitch": 5,
+    "secondAngle": 90,
+    "secondOpening": 2,
+    "dpi": 600,
+    "formula": "0",
+    "secondFormula": "0.5*x"
+  },
+  "calibration_status": "UNVERIFIED_PHYSICAL_SAMPLE",
+  "output_sha256": {
+    "source-04.png": "7295b99af14a48962ede9996b0aca0330de2ae23a19ddd7972b71536f6821ad7",
+    "source-05.png": "7af9ba1fb607838a4ea1541699abf25f865b4db5031a7c3010c69516b60e30f7",
+    "source-01.png": "e9deb201dff5190cf95198770d3b3188fbfc403e52e256f19ff60df5558e9dd2",
+    "source-00.png": "95eb1f3c93fbe7a60ece5f863ac2fb4a786c4a7b80d89c1bc57a4b2fd93e8ea9",
+    "source-02.png": "d7fa441eab81345ff60cc67739484aeed2568c54b5a7ffae84acd93ffeb906ce",
+    "source-03.png": "f3b57bf3409cbbfbc01f1c84f2bbb6075d6e7df955a6db6c0d177b2dc32995b3",
+    "studio.json": "dea4cb773eb60f8850c7e44eef13f2a4aa4769e8628b117365c6929ee9895ad7",
+    "studio-2L.pdf": "3d0240f011a7863a1fb1e089874242318e6de0c3fe48fdc125b4852da8400c29",
+    "interlaced.png": "0c64904bb4c88aff9983c605d310e61d0471c215391eff102f3120a758d4d6d3",
+    "mask1.png": "278c1a82ca74dac304e6802f4e09716294412f24c4f7b525a3f0262b34558ae6",
+    "mask2.png": "0a044e71e14e7204a6a4899bf13903dd22da50d90515f7062ed93b902baceee3",
+    "studio-A4.pdf": "e3665a179993082823b1e377e841a891b33a3e30646387d74d26fdf6c51aed19"
+  }
+}

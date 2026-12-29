@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="360" viewBox="0 0 1020 360">
+<rect width="1020" height="360" fill="#faf9f4"/>
+<g font-family="sans-serif" fill="#153631" font-size="13">
+<text x="42" y="37" font-size="21" font-weight="bold">透明单元宽度与模拟画质</text>
+<text x="676" y="36" fill="#057265">●　单轴直条 4×1</text>
+<text x="843" y="36" fill="#ad431b">●　双轴格栅 2×2</text>
+<text x="66" y="80" font-size="16">MSE ↓</text>
+<path d="M66 290h252" stroke="#d9e0dc"/><text x="58" y="294" text-anchor="end">0.558</text>
+<path d="M66 243h252" stroke="#d9e0dc"/><text x="58" y="247" text-anchor="end">0.563</text>
+<path d="M66 196h252" stroke="#d9e0dc"/><text x="58" y="200" text-anchor="end">0.568</text>
+<path d="M66 149h252" stroke="#d9e0dc"/><text x="58" y="153" text-anchor="end">0.573</text>
+<path d="M66 102h252" stroke="#d9e0dc"/><text x="58" y="106" text-anchor="end">0.578</text>
+<text x="66" y="312" text-anchor="middle">1</text>
+<text x="94" y="312" text-anchor="middle">2</text>
+<text x="122" y="312" text-anchor="middle">3</text>
+<text x="150" y="312" text-anchor="middle">4</text>
+<text x="178" y="312" text-anchor="middle">5</text>
+<text x="206" y="312" text-anchor="middle">6</text>
+<text x="234" y="312" text-anchor="middle">7</text>
+<text x="262" y="312" text-anchor="middle">8</text>
+<text x="290" y="312" text-anchor="middle">9</text>
+<text x="318" y="312" text-anchor="middle">10</text>
+<polyline points="66.0,267.7 94.0,257.2 122.0,250.9 150.0,211.4 178.0,233.0 206.0,196.2 234.0,145.3 262.0,166.6 290.0,158.0 318.0,122.6" stroke="#057265" stroke-width="2.5" fill="none"/>
+<circle cx="66" cy="267.7" r="3.4" fill="#057265"/>
+<circle cx="94" cy="257.2" r="3.4" fill="#057265"/>
+<circle cx="122" cy="250.9" r="3.4" fill="#057265"/>
+<circle cx="150" cy="211.4" r="3.4" fill="#057265"/>
+<circle cx="178" cy="233.0" r="3.4" fill="#057265"/>
+<circle cx="206" cy="196.2" r="3.4" fill="#057265"/>
+<circle cx="234" cy="145.3" r="3.4" fill="#057265"/>
+<circle cx="262" cy="166.6" r="3.4" fill="#057265"/>
+<circle cx="290" cy="158.0" r="3.4" fill="#057265"/>
+<circle cx="318" cy="122.6" r="3.4" fill="#057265"/>
+<polyline points="66.0,269.4 94.0,266.3 122.0,264.1 150.0,255.8 178.0,256.1 206.0,238.5 234.0,225.6 262.0,205.2 290.0,189.7 318.0,213.8" stroke="#ad431b" stroke-width="2.5" fill="none"/>
+<circle cx="66" cy="269.4" r="3.4" fill="#ad431b"/>
+<circle cx="94" cy="266.3" r="3.4" fill="#ad431b"/>
+<circle cx="122" cy="264.1" r="3.4" fill="#ad431b"/>
+<circle cx="150" cy="255.8" r="3.4" fill="#ad431b"/>
+<circle cx="178" cy="256.1" r="3.4" fill="#ad431b"/>
+<circle cx="206" cy="238.5" r="3.4" fill="#ad431b"/>
+<circle cx="234" cy="225.6" r="3.4" fill="#ad431b"/>
+<circle cx="262" cy="205.2" r="3.4" fill="#ad431b"/>
+<circle cx="290" cy="189.7" r="3.4" fill="#ad431b"/>
+<circle cx="318" cy="213.8" r="3.4" fill="#ad431b"/>
+<text x="400" y="80" font-size="16">SSIM ↑</text>
+<path d="M400 290h252" stroke="#d9e0dc"/><text x="392" y="294" text-anchor="end">0.151</text>
+<path d="M400 243h252" stroke="#d9e0dc"/><text x="392" y="247" text-anchor="end">0.158</text>
+<path d="M400 196h252" stroke="#d9e0dc"/><text x="392" y="200" text-anchor="end">0.164</text>
+<path d="M400 149h252" stroke="#d9e0dc"/><text x="392" y="153" text-anchor="end">0.170</text>
+<path d="M400 102h252" stroke="#d9e0dc"/><text x="392" y="106" text-anchor="end">0.176</text>
+<text x="400" y="312" text-anchor="middle">1</text>
+<text x="428" y="312" text-anchor="middle">2</text>
+<text x="456" y="312" text-anchor="middle">3</text>
+<text x="484" y="312" text-anchor="middle">4</text>
+<text x="512" y="312" text-anchor="middle">5</text>
+<text x="540" y="312" text-anchor="middle">6</text>
+<text x="568" y="312" text-anchor="middle">7</text>
+<text x="596" y="312" text-anchor="middle">8</text>
+<text x="624" y="312" text-anchor="middle">9</text>
+<text x="652" y="312" text-anchor="middle">10</text>
+<polyline points="400.0,240.3 428.0,252.6 456.0,253.2 484.0,267.4 512.0,258.9 540.0,266.1 568.0,266.4 596.0,245.5 624.0,196.8 652.0,122.6" stroke="#057265" stroke-width="2.5" fill="none"/>
+<circle cx="400" cy="240.3" r="3.4" fill="#057265"/>
+<circle cx="428" cy="252.6" r="3.4" fill="#057265"/>
+<circle cx="456" cy="253.2" r="3.4" fill="#057265"/>
+<circle cx="484" cy="267.4" r="3.4" fill="#057265"/>
+<circle cx="512" cy="258.9" r="3.4" fill="#057265"/>
+<circle cx="540" cy="266.1" r="3.4" fill="#057265"/>
+<circle cx="568" cy="266.4" r="3.4" fill="#057265"/>
+<circle cx="596" cy="245.5" r="3.4" fill="#057265"/>
+<circle cx="624" cy="196.8" r="3.4" fill="#057265"/>
+<circle cx="652" cy="122.6" r="3.4" fill="#057265"/>
+<polyline points="400.0,241.3 428.0,242.7 456.0,242.1 484.0,257.3 512.0,251.9 540.0,264.3 568.0,268.3 596.0,269.4 624.0,258.4 652.0,244.0" stroke="#ad431b" stroke-width="2.5" fill="none"/>
+<circle cx="400" cy="241.3" r="3.4" fill="#ad431b"/>
+<circle cx="428" cy="242.7" r="3.4" fill="#ad431b"/>
+<circle cx="456" cy="242.1" r="3.4" fill="#ad431b"/>
+<circle cx="484" cy="257.3" r="3.4" fill="#ad431b"/>
+<circle cx="512" cy="251.9" r="3.4" fill="#ad431b"/>
+<circle cx="540" cy="264.3" r="3.4" fill="#ad431b"/>
+<circle cx="568" cy="268.3" r="3.4" fill="#ad431b"/>
+<circle cx="596" cy="269.4" r="3.4" fill="#ad431b"/>
+<circle cx="624" cy="258.4" r="3.4" fill="#ad431b"/>
+<circle cx="652" cy="244.0" r="3.4" fill="#ad431b"/>
+<text x="734" y="80" font-size="16">VGG 层均损失 ↓  /  10⁶</text>
+<path d="M734 290h252" stroke="#d9e0dc"/><text x="726" y="294" text-anchor="end">-0.765</text>
+<path d="M734 243h252" stroke="#d9e0dc"/><text x="726" y="247" text-anchor="end">11.623</text>
+<path d="M734 196h252" stroke="#d9e0dc"/><text x="726" y="200" text-anchor="end">24.011</text>
+<path d="M734 149h252" stroke="#d9e0dc"/><text x="726" y="153" text-anchor="end">36.399</text>
+<path d="M734 102h252" stroke="#d9e0dc"/><text x="726" y="106" text-anchor="end">48.787</text>
+<text x="734" y="312" text-anchor="middle">1</text>
+<text x="762" y="312" text-anchor="middle">2</text>
+<text x="790" y="312" text-anchor="middle">3</text>
+<text x="818" y="312" text-anchor="middle">4</text>
+<text x="846" y="312" text-anchor="middle">5</text>
+<text x="874" y="312" text-anchor="middle">6</text>
+<text x="902" y="312" text-anchor="middle">7</text>
+<text x="930" y="312" text-anchor="middle">8</text>
+<text x="958" y="312" text-anchor="middle">9</text>
+<text x="986" y="312" text-anchor="middle">10</text>
+<polyline points="734.0,252.5 762.0,251.1 790.0,254.0 818.0,254.6 846.0,256.4 874.0,260.1 902.0,265.0 930.0,267.6 958.0,266.4 986.0,269.4" stroke="#057265" stroke-width="2.5" fill="none"/>
+<circle cx="734" cy="252.5" r="3.4" fill="#057265"/>
+<circle cx="762" cy="251.1" r="3.4" fill="#057265"/>
+<circle cx="790" cy="254.0" r="3.4" fill="#057265"/>
+<circle cx="818" cy="254.6" r="3.4" fill="#057265"/>
+<circle cx="846" cy="256.4" r="3.4" fill="#057265"/>
+<circle cx="874" cy="260.1" r="3.4" fill="#057265"/>
+<circle cx="902" cy="265.0" r="3.4" fill="#057265"/>
+<circle cx="930" cy="267.6" r="3.4" fill="#057265"/>
+<circle cx="958" cy="266.4" r="3.4" fill="#057265"/>
+<circle cx="986" cy="269.4" r="3.4" fill="#057265"/>
+<polyline points="734.0,197.2 762.0,203.2 790.0,189.8 818.0,122.6 846.0,139.8 874.0,172.6 902.0,179.0 930.0,198.7 958.0,208.2 986.0,220.3" stroke="#ad431b" stroke-width="2.5" fill="none"/>
+<circle cx="734" cy="197.2" r="3.4" fill="#ad431b"/>
+<circle cx="762" cy="203.2" r="3.4" fill="#ad431b"/>
+<circle cx="790" cy="189.8" r="3.4" fill="#ad431b"/>
+<circle cx="818" cy="122.6" r="3.4" fill="#ad431b"/>
+<circle cx="846" cy="139.8" r="3.4" fill="#ad431b"/>
+<circle cx="874" cy="172.6" r="3.4" fill="#ad431b"/>
+<circle cx="902" cy="179.0" r="3.4" fill="#ad431b"/>
+<circle cx="930" cy="198.7" r="3.4" fill="#ad431b"/>
+<circle cx="958" cy="208.2" r="3.4" fill="#ad431b"/>
+<circle cx="986" cy="220.3" r="3.4" fill="#ad431b"/>
+<text x="510" y="342" text-anchor="middle">透明单元宽度（像素） · 每个点取 30 组 × 4 帧的均值 · 纵轴局部放大</text></g></svg>

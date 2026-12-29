@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "mechanism": "studio",
+  "samples": ["train", "snow"],
+  "settings": {
+    "mode": "rotate-view", "cycles": 18, "formula": "0.5*x",
+    "gap": 12, "distance": 360, "secondAngle": 0,
+    "secondPitch": 4, "secondOpening": 1.65
+  }
+}

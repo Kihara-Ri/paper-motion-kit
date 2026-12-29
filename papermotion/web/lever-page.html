@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f2eb">
+  <title>__TITLE__ · Paper Motion Kit</title>
+  <style>
+    @font-face{font-family:Instrument;src:url(data:font/woff;base64,__FONT__) format("woff");font-display:swap}
+    :root{color-scheme:light;--paper:#f5f2eb;--line:#cfc8ba;--ink:#292d27;--muted-foreground:#645f54;--accent:#72543c}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 Instrument,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+    .shell{width:min(100% - clamp(28px,7vw,100px),1080px);margin:auto}
+    header.shell{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);min-height:clamp(52px,calc(45px + 1.35vw),60px)}
+    .brand{display:flex;align-items:center;gap:9px;font-weight:650;letter-spacing:-.035em;font-size:18px;white-space:nowrap}
+    .brand::before{content:"";width:21px;height:20px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px);transform:skewY(-13deg)}
+    nav{display:flex;gap:clamp(12px,3vw,26px);font-size:13px;align-items:center}
+    a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+    nav a{display:inline-flex;align-items:center;min-height:44px}
+    .heading{margin:clamp(19px,3vw,34px) 0 18px}
+    h1{margin:0;font-size:clamp(30px,4.2vw,51px);font-weight:570;line-height:1.23;letter-spacing:-.045em}
+    h1 span{font:500 .82em/1 Instrument,sans-serif;letter-spacing:-.05em;color:#6b6456;margin-left:.23em}
+    .heading p{margin:8px 0 0;color:#504f45;font-size:clamp(13px,1.6vw,15px)}
+    .studio{border:1px solid var(--line);border-radius:10px;overflow:hidden;background-color:#e8e5da;background-image:linear-gradient(#b5b09b26 1px,transparent 1px),linear-gradient(90deg,#b5b09b26 1px,transparent 1px);background-size:28px 28px}
+    .studio #lever-camera .lc-modes{justify-content:flex-start;padding:12px clamp(10px,2.2vw,24px) 0;gap:6px}
+    button{font:inherit}
+    .btn{border:1px solid #c7c2b5;border-radius:5px;background:#f7f5efeb;padding:4px 12px;color:#484a40;cursor:pointer;min-height:34px;font-size:13px}
+    .btn[aria-pressed="true"]{color:#fffdf6;background:#333d33;border-color:#333d33}
+    :focus-visible{outline:2px solid #75502b;outline-offset:3px}
+    .studio #lever-camera .lc-scene{height:clamp(170px,calc(32vw + 60px),420px)}
+    .lc-controls{padding:13px clamp(15px,3.5vw,40px) 12px;background:#fbf9f2;border-top:1px solid var(--line)}
+    .lc-meter{min-height:31px}.form-label{font-size:15px;font-weight:560}
+    [data-distance]{font-size:1.35em;margin-left:.15em;color:#302e27;letter-spacing:-.03em}
+    #lc-stage{color:#57584d}.text-small{font-size:12px}
+    #lc-pull{display:block;width:100%;height:32px;margin:0;accent-color:#68513a;cursor:ew-resize}
+    .lc-scale{color:#554e41;font-variant-numeric:tabular-nums}.lc-scale small{line-height:1.12}
+    .footnote{display:flex;flex-wrap:wrap;gap:.2em 1.1em;align-items:baseline;margin:11px 0 28px;font-size:12px;color:#645f54}
+    .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:540px){.brand{font-size:16px}.brand::before{width:16px}nav{font-size:12px}.btn{padding:4px 7px}.heading{margin-bottom:13px}.footnote{margin-top:8px}}
+    @media(pointer:coarse){.btn,#lc-pull{min-height:44px}}
+  </style>
+</head>
+<body>
+  <header class="shell"><div class="brand">Paper Motion Kit</div>
+    <nav aria-label="打样文件"><a href="print-kit.pdf">打样 PDF</a><a href="print-pack.zip" download>下载刀线包</a></nav>
+  </header>
+  <main class="shell">
+    <div class="heading">
+      <h1>抽拉相机</h1>
+      <p>慢慢拖动下方滑杆，看镜头里的快门打开。选「整卡抽拉」，可抓住右侧拉耳把卡整张抽出。</p>
+    </div>
+    <section class="studio" aria-label="手动抽拉预览">__CAMERA__</section>
+    <p class="footnote"><span>180 mm 对准露花帧，再拉 8 mm 可取下卡片。全开时仍能看到固定的竖栅。</span><span>两帧之间，缝里同时可见相邻两幅图的细条。</span></p>
+  </main>
+</body>
+</html>

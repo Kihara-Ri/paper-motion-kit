@@ -1,0 +1,53 @@
+<div id="stock-pull-sampler">
+  <style>
+    #stock-pull-sampler { display:grid; gap:calc(var(--font-size-base, 14px) * .7); min-width:0 }
+    #stock-pull-sampler .sc-head, #stock-pull-sampler .sc-views, #stock-pull-sampler .sc-read { display:flex; align-items:center; flex-wrap:wrap; gap:.45em .7em }
+    #stock-pull-sampler .sc-head, #stock-pull-sampler .sc-read { justify-content:space-between }
+    #stock-pull-sampler .sc-pick { display:flex; align-items:center; gap:.5em }
+    #stock-pull-sampler .sc-stage { width:100%; display:block; aspect-ratio:2.45; min-height:164px; overflow:hidden; touch-action:pan-y; cursor:grab; user-select:none; -webkit-user-select:none }
+    #stock-pull-sampler .sc-stage[data-dragging] { cursor:grabbing }
+    #stock-pull-sampler .sc-stage image { pointer-events:none }
+    #stock-pull-sampler .sc-read output { font-variant-numeric:tabular-nums; white-space:nowrap }
+    #stock-pull-sampler .sc-range { display:grid; min-width:0 }
+    #stock-pull-sampler .sc-nudge { display:flex; align-items:center; gap:.55em; font-variant-numeric:tabular-nums }
+    #stock-pull-sampler .sc-nudge button { min-width:38px }
+    #stock-pull-sampler .sc-nudge button:disabled { opacity:.45; cursor:default }
+    #stock-pull-sampler .sc-ticks { display:flex; justify-content:space-between; gap:.5em; font-variant-numeric:tabular-nums }
+    #stock-pull-sampler .sc-ticks span { white-space:nowrap }
+    #stock-pull-sampler .sc-note { min-height:3.4em; margin:0 }
+  </style>
+  <div class="sc-head">
+    <label class="sc-pick form-label" for="sc-item"><span class="sr-only">选择内卡</span>
+      <select class="form-select" id="sc-item">__OPTIONS__</select>
+    </label>
+    <div class="sc-views" role="group" aria-label="观察范围">
+      <button class="btn" type="button" data-view="full" aria-pressed="__FULLPRESSED__">整张抽出</button>
+      <button class="btn" type="button" data-view="detail" aria-pressed="__DETAILPRESSED__">__DETAIL__</button>
+    </div>
+  </div>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sc-stage" viewBox="__INITIALBOX__" role="img" aria-labelledby="sc-art-title">
+    <title id="sc-art-title">__FIRSTTITLE__。向右拖动纸张，透过固定竖栅看图案。</title>
+    <defs><clipPath id="sc-trim"><rect width="__W__" height="__H__"></rect></clipPath></defs>
+    <rect width="__WIDTH__" height="__HEIGHT__" fill="__BACK__"></rect>
+    <g data-paper transform="translate(0 __INSET__)">
+      <g clip-path="url(#sc-trim)">
+        <rect width="__W__" height="__H__" fill="__BACK__"></rect>
+        <image data-ink preserveAspectRatio="none"></image>
+      </g>
+    </g>
+    <path data-sleeve fill="__RED__" fill-rule="evenodd" d="__FACE__"></path>
+  </svg>
+  <div class="sc-range">
+    <div class="sc-read">
+      <label class="form-label" for="sc-distance">向右抽出</label>
+      <output for="sc-distance" data-distance aria-live="off">0.00 mm</output>
+    </div>
+    <input class="form-range" id="sc-distance" type="range" min="0" max="__INITIALMAX__" step="0.01" value="0" />
+    <div class="sc-ticks text-muted text-small" aria-hidden="true"><span data-tick></span><span data-tick></span><span data-tick></span></div>
+  </div>
+  __NUDGE__
+  <p class="sc-note text-small" data-note></p>
+  <span class="sr-only" aria-live="polite" data-announce></span>
+  <script type="application/json" id="sc-stock">__MODEL__</script>
+</div>
+<script>__CONTROLLER__</script>

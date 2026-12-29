@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>__TITLE__ · Paper Motion Kit</title>
+  <style>
+    :root { color-scheme:light; --font-size-base:16px; --ink:#252722; --soft:#616355; --line:#c9c7b8; --paper:#f6f4eb; --red:#9a382e; font-family:"Instrument Sans","PingFang SC","Hiragino Sans GB",sans-serif; background:var(--paper); color:var(--ink) }
+    * { box-sizing:border-box }
+    body { margin:0 }
+    main { width:min(1200px,100%); padding:0 clamp(16px,4.5vw,64px) 36px; margin:auto }
+    header { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:clamp(56px,6vw,69px); border-bottom:1px solid var(--ink) }
+    .brand { display:flex; align-items:center; gap:9px; font:600 14px "Arial",sans-serif; letter-spacing:-.03em }
+    .brand::before { content:""; width:26px; height:19px; background:repeating-linear-gradient(90deg,var(--ink) 0 2.5px, transparent 2.5px 5px); transform:skewY(-12deg) }
+    a { color:inherit; text-underline-offset:.26em }
+    .pack { font-size:13px; font-weight:600; text-decoration:none; border-bottom:1px solid var(--ink); padding:5px 0 }
+    .intro { padding:clamp(25px,4.1vw,60px) 0 clamp(20px,3vw,39px) }
+    h1 { font-family:"Songti SC","Noto Serif CJK SC","STSong",serif; font-size:clamp(34px,4.8vw,65px); font-weight:600; line-height:1.14; letter-spacing:-.055em; margin:0 }
+    .intro p { margin:.8em 0 0; font-size:clamp(14px,1.4vw,17px); color:var(--soft); line-height:1.6 }
+    .bench { display:flex; flex-wrap:wrap; gap:clamp(17px,3.2vw,42px); align-items:flex-start }
+    .bench > #stock-pull-sampler { width:min(100%,clamp(660px,66vw,775px)) }
+    .print { width:min(100%,max(clamp(210px,20vw,245px),calc(1000px - 110vw))); border-top:1px solid var(--line); padding-top:10px }
+    .print h2 { margin:12px 0 5px; font:600 clamp(23px,2vw,33px)/1.3 "Songti SC",serif }
+    .print small,.text-muted { color:var(--soft) }
+    .spec { color:var(--soft); font-size:13px; line-height:1.7; margin:0 0 19px }
+    .links { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px }
+    .links a { display:inline-flex; min-height:40px; align-items:center; justify-content:center; padding:7px 14px; border:1px solid var(--ink); border-radius:4px; font-size:14px; text-decoration:none }
+    .links a:first-child { color:var(--paper); background:var(--ink) }
+    .print p.instructions { margin:.6em 0; color:var(--soft); font-size:13px; line-height:1.85 }
+    .source { display:inline-block; margin-top:12px; font-size:13px }
+    .bench .sc-stage { background-color:#e9e8dd; background-image:linear-gradient(#d9d8ca 1px,transparent 1px),linear-gradient(90deg,#d9d8ca 1px,transparent 1px); background-size:21px 21px; outline:1px solid #cccbbd; outline-offset:-1px }
+    .bench .sc-stage, .print { margin:0 }
+    .bench .sc-range { margin-top:3px }
+    .bench .sc-head { min-height:43px; padding-bottom:4px }
+    .form-label { font-size:14px; color:var(--soft) }
+    button,select,input { font:inherit }
+    .form-select,.btn { font-size:14px; color:var(--ink); border:1px solid #b9b9aa; border-radius:4px; padding:7px 10px; min-height:36px; background:transparent; cursor:pointer }
+    .btn[aria-pressed="true"] { border-color:var(--ink); color:var(--paper); background:var(--ink) }
+    .btn:hover:not([aria-pressed="true"]),.form-select:hover,.links a:hover,.pack:hover { border-color:var(--red); color:var(--red) }
+    .links a:first-child:hover { background:var(--red); color:var(--paper) }
+    :focus-visible { outline:2px solid var(--red); outline-offset:3px }
+    .form-range { width:100%; min-width:0; margin:3px 0; height:25px; accent-color:var(--red); cursor:ew-resize }
+    [data-distance] { font:500 19px ui-monospace,monospace; letter-spacing:-.07em }
+    .text-small { font-size:13px; line-height:1.6 }
+    .sc-note { color:var(--soft) }
+    .sr-only { position:absolute; overflow:hidden; width:1px; height:1px; clip-path:inset(50%); white-space:nowrap }
+    @media(pointer:coarse) { .btn,.form-select,.links a,.pack,.form-range { min-height:44px } .form-select { font-size:16px } }
+  </style>
+</head><body>
+  <main data-studio>
+    <header><span class="brand">Paper Motion Kit</span><a class="pack" href="print-kit.pdf" download>整套 A4 · __COUNT__ 页 ↓</a></header>
+    <div class="intro"><h1>__TITLE__</h1><p>__INTRO__</p></div>
+    <div class="bench">
+      __SAMPLER__
+      <aside class="print" aria-label="打印本张内卡">
+        <small>本张印稿</small>
+        <h2 data-current-title>__FIRSTTITLE__</h2>
+        <p class="spec"><span data-method>__METHOD__</span> · 179 × 97 mm</p>
+        <div class="links"><a data-current-pdf href="stock-__FIRSTKEY__.pdf" download>本张 A4</a><a data-current-png href="stock-__FIRSTKEY__.png" download>原图 PNG</a></div>
+        <p class="instructions">A4 单面按 100% 打印。量准页底的 50 mm 标尺，沿四角裁标裁下，图案朝向现有封套的竖栅。</p>
+        <p class="instructions">栅距 4.04 mm、缝宽 2.02 mm 均由商品图估算，先印一张核对实物。</p>
+        <a class="source" href="print-pack.zip" download>下载全部 __COUNT__ 张原图 ↓</a>
+        __REFERENCE__
+      </aside>
+    </div>
+  </main>
+</body></html>

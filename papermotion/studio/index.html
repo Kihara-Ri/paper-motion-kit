@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>纸上动画</title><link rel="icon" href="data:,"><link rel="stylesheet" href="studio.css">
+<header>
+  <strong class="name">纸上动画</strong>
+  <nav aria-label="工作区">
+    <button data-tab="make" aria-pressed="true">做卡</button>
+    <button data-tab="check" aria-pressed="false">检查</button>
+  </nav>
+  <button id="upload" class="import">导入我的图片</button>
+  <input type="file" accept="image/*" multiple hidden id="files">
+  <input type="file" accept="image/*" hidden id="file">
+</header>
+
+<main>
+  <section class="table" id="make">
+    <div class="top">
+      <h1 id="title">载入中</h1>
+      <div class="views" id="views" role="group" aria-label="怎么看">
+        <button data-view="clean" aria-pressed="true">动画</button>
+        <button data-view="half" aria-pressed="false">盖一半膜</button>
+        <button data-view="full" aria-pressed="false">盖上膜</button>
+        <button data-view="ink" aria-pressed="false">底图</button>
+        <button data-view="mask" aria-pressed="false">膜</button>
+      </div>
+    </div>
+    <div class="fit"><canvas id="stage" width="1305" height="945" role="img" aria-label="卡片预览，左右拖动等于拉膜"></canvas></div>
+    <div class="pull">
+      <div class="play">
+        <button id="play" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M7 4v16l13-8z"/></svg></button>
+        <output id="read" for="step"></output>
+      </div>
+      <div class="film-strip"><div class="strip" id="strip">
+        <div class="stops" id="frames"></div>
+        <input id="step" type="range" step=".0001" value="0" aria-label="拉膜">
+        <div class="edits" id="edits" hidden></div>
+      </div></div>
+      <button id="edit" class="quiet" aria-pressed="false">换图排序</button>
+    </div>
+    <div class="second" id="secondBar" hidden>
+      <div class="groups" id="groups" role="group" aria-label="看哪一组画"><button data-group="0" aria-pressed="true">A 组</button><button data-group="1" aria-pressed="false">B 组</button></div>
+      <label for="group" id="selectorLabel"></label><input id="group" type="range" min="0" max="1" step=".0001" value="0">
+    </div>
+  </section>
+
+  <section class="table" id="check" hidden>
+    <div class="top"><h1 id="verdict"></h1></div>
+    <p class="lead" id="lead"></p>
+    <div id="assessment" hidden>
+      <div class="advice"><p id="recommend"></p><button id="apply">用这个方案</button><button id="undo" class="quiet" hidden>撤回</button></div>
+      <h2 id="choiceLabel" hidden></h2>
+      <div class="reports" id="frameReport"></div>
+      <details id="data"><summary>看全部数据</summary>
+        <div class="scroll"><table><thead><tr><th>方案</th><th>综合损失</th><th>MSE</th><th>SSIM</th><th>VGG</th></tr></thead><tbody id="choices"></tbody></table></div>
+        <p id="explain"></p>
+      </details>
+    </div>
+    <button id="recheck" class="quiet">重新检查</button>
+  </section>
+
+  <aside aria-label="膜和打印">
+    <div class="settings">
+      <div class="plan" id="plan" hidden>
+        <h2>AI 的说明</h2><p id="planNote"></p>
+        <div><button id="planReset">恢复成 AI 的参数</button><button id="planRemove">移走这套</button></div>
+      </div>
+      <div class="film-choice" id="films" role="group" aria-label="用哪张膜">
+        <button data-film="own" aria-pressed="true">用现成的膜</button>
+        <button data-film="custom" aria-pressed="false">自己印膜</button>
+      </div>
+
+      <div id="own">
+        <svg class="swatch" viewBox="0 0 300 74" role="img" aria-label="膜的放大图：每隔 1.768 毫米有一条约 0.370 毫米宽的透明缝">
+          <rect width="300" height="46" rx="3" fill="#0E1833"/>
+          <g fill="#fff"><rect x="32" width="21" height="46"/><rect x="132" width="21" height="46"/><rect x="232" width="21" height="46"/></g>
+          <path d="M42.500 52v7M142.500 52v7M42.500 55.500h100M232 52v7M253 52v7M232 55.500h21" stroke="#0E1833" stroke-width="1.500" fill="none"/>
+          <text x="92.500" y="72" text-anchor="middle">1.768 mm</text><text x="242.500" y="72" text-anchor="middle">约 0.370 mm</text>
+        </svg>
+        <p>卡片 145 × 105 mm，三张画循环。膜往右推 0.59 mm 换一张，推 1.77 mm 回到第一张。也可以按住膜，把卡片往左抽。</p>
+        <p class="note" id="tiltNote" hidden>这张卡的膜要斜着贴：左侧色带从上到下按黄、蓝、红的顺序循环，各占三分之一高，就贴对了。</p>
+        <details id="missDetails"><summary>膜没贴准会怎样</summary>
+          <div class="grid"><label>周期差<span><input id="error" type="number" value="0" step="0.001"> mm</span></label><label>歪了<span><input id="tilt" type="number" value="0" step="0.05"> 度</span></label></div>
+          <p id="drift"></p>
+        </details>
+      </div>
+
+      <div id="custom" hidden>
+        <h2>膜怎么动</h2>
+        <div class="moves" id="first" role="group" aria-label="膜怎么动">
+          <button data-kind="slide" aria-pressed="true"><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M8 5v22M15 5v22M22 5v22M29 16h13M37 11l5 5-5 5"/></svg>平移</button>
+          <button data-kind="rotate" aria-pressed="false"><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M24 16V4M24 16l10 6M24 16l-10 6M36 9a13 13 0 0 1 1 11M33.500 18l3.500 2.500L40 17"/><circle cx="24" cy="16" r="2"/></svg>旋转</button>
+          <button data-kind="view" aria-pressed="false"><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M10 7l12 4v14l-12-4zM26 5l12 4v14l-12-4z"/></svg>视差</button>
+        </div>
+        <p id="guide"></p>
+        <h2>再叠一层，切换另一组画</h2>
+        <div class="chips" id="second" role="group" aria-label="第二层膜">
+          <button data-kind="" aria-pressed="true">不叠</button><button data-kind="slide" aria-pressed="false">平移</button><button data-kind="rotate" aria-pressed="false">旋转</button><button data-kind="view" aria-pressed="false">视差</button>
+        </div>
+        <h2>怎么装</h2>
+        <p id="assembly"></p>
+        <h2>尺寸</h2>
+        <div class="grid" id="config">
+          <label>宽<span><input id="width" type="number" min="40" max="180" value="145"> mm</span></label>
+          <label>高<span><input id="height" type="number" min="40" max="115" value="105"> mm</span></label>
+          <label>画的张数<span><input id="count" type="number" min="2" max="8" value="3"> 张</span></label>
+          <label id="angleLabel">移动方向<span><input id="angle" type="number" min="-180" max="180" value="0"> 度</span></label>
+          <label id="cycleLabel" hidden>转一圈的周期数<span><input id="cycles" type="number" min="3" max="120" value="18"> 个</span></label>
+          <label>条纹周期<span><input id="pitch" type="number" step=".001" value="3"> mm</span></label>
+          <label>透明缝宽<span><input id="opening" type="number" step=".001" value=".7"> mm</span></label>
+        </div>
+        <div class="grid" id="perspective" hidden>
+          <label>两层间距<span><input id="gap" type="number" value="6"> mm</span></label>
+          <label>眼睛离膜<span><input id="distance" type="number" value="400"> mm</span></label>
+          <label>水平视场<span><input id="fov" type="number" value="24"> 度</span></label>
+        </div>
+        <div id="nest" hidden>
+          <h2 id="layerTitle">第二层膜</h2>
+          <div class="grid">
+            <label>条纹周期<span><input id="secondPitch" type="number" step=".1" value="5"> mm</span></label>
+            <label>透明缝宽<span><input id="secondOpening" type="number" step=".1" value="2"> mm</span></label>
+            <label id="secondAngleLabel">移动方向<span><input id="secondAngle" type="number" min="-180" max="180" value="90"> 度</span></label>
+            <label>公式 g(x)<span><input id="secondFormula" value="0" spellcheck="false"></span></label>
+          </div>
+        </div>
+        <h2>条纹形状</h2>
+        <div class="shapes" id="shapes" role="group" aria-label="条纹形状"></div>
+        <details id="formulaDetails"><summary>自己写公式</summary>
+          <div class="grid"><label>f(x)<span><input id="formula" value="0" spellcheck="false"></span></label><label>起点偏移<span><input id="phase" type="number" step=".01" value="0"> mm</span></label></div>
+          <canvas id="plot" width="540" height="104" role="img" aria-label="公式曲线"></canvas>
+          <p>x 从 0 到 1。可以用 sin、cos、abs、arcsin、sqrt、floor、exp、pi 和 + − * / ^。</p>
+        </details>
+        <p id="stats"></p>
+        <p id="warning"></p>
+        <button id="reset" class="quiet">恢复默认参数</button>
+      </div>
+    </div>
+
+    <div class="print">
+      <button class="flag" id="qualityLink" data-tab="check"></button>
+      <h2>打印</h2>
+      <div class="papers" id="papers" role="group" aria-label="纸张">
+        <button data-paper="A4" aria-pressed="true"><i class="a4"></i><b>A4</b><span>一页两张</span></button>
+        <button data-paper="2L" aria-pressed="false"><i class="l2"></i><b>2L 相纸</b><span>一页一张</span></button>
+      </div>
+      <button id="download" class="go" disabled>正在准备</button>
+      <p id="print"></p>
+      <button id="bundle" class="link" disabled>下载全部文件</button>
+      <span id="ready" class="sr" role="status">载入中</span>
+    </div>
+  </aside>
+
+  <section class="shelf" id="shelfBox" aria-label="选一张卡"><div id="shelf"></div></section>
+</main>
+<div id="alert" role="alert" hidden></div>
+<div id="news" role="status" hidden><span></span><button id="newsShow">看看</button><button id="newsLater">稍后</button></div>
+<script src="advisor.js"></script><script src="studio.js"></script>
+</html>

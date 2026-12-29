@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "birthday-pull-card",
+  "title": "生日抽拉卡",
+  "profile": "../../profiles/pull-card-180x100.json",
+  "animation": {
+    "type": "frames",
+    "files": ["birthday.png", "wish.png"],
+    "labels": ["生日快乐", "心想事成"]
+  },
+  "back": "message.png"
+}

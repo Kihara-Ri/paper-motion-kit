@@ -1,0 +1,154 @@
+<div id="paper-shutter-layers">
+  <style>
+    #paper-shutter-layers { display: grid; gap: calc(var(--font-size-base) * .5); }
+    #paper-shutter-layers .card-view { display: block; width: 100%; height: clamp(150px, 36vw, 265px); touch-action: pan-y; user-select: none; }
+    #paper-shutter-layers .card-view [data-insert] { cursor: grab; }
+    #paper-shutter-layers .card-view[data-grab] { cursor: grabbing; }
+    #paper-shutter-layers .controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: calc(var(--font-size-base) * .5); }
+    #paper-shutter-layers [data-ticks]:not([hidden]) { position: relative; height: calc(var(--font-size-base) * 2.7); margin-inline: calc(var(--font-size-base) * .55); }
+    #paper-shutter-layers [data-ticks] span { position: absolute; transform: translateX(-50%); text-align: center; white-space: nowrap; }
+    #paper-shutter-layers [data-ticks] span:first-child { transform: none; text-align: left; }
+    #paper-shutter-layers [data-ticks] span:last-child { transform: translateX(-100%); text-align: right; }
+    #paper-shutter-layers [data-ticks] small { display: block; font: inherit; color: var(--muted-foreground); }
+  </style>
+  <svg class="card-view" role="img" aria-label="一张印有交织图的相机内卡在固定竖栅后移动" preserveAspectRatio="xMidYMid meet">
+    <defs><clipPath id="psl-insert-cut"><rect width="__W__" height="__H__"/></clipPath></defs>
+    <path d="__OUTER__" fill="#ebe8db"/>
+    <g data-insert="">
+      <g clip-path="url(#psl-insert-cut)">
+        <image href="__INK__" width="__INK_W__" height="__INK_H__" preserveAspectRatio="none"/>
+      </g>
+      <rect width="__W__" height="__H__" fill="none" stroke="var(--muted-foreground)" stroke-width=".16"/>
+    </g>
+    <path d="__OUTER____HOLES__" fill="__COLOR__" fill-rule="evenodd"/>
+  </svg>
+  <div class="controls">
+    <label class="form-label" for="psl-pull"><span data-meter="">抽出距离</span> <output class="tabular-nums" for="psl-pull">0.00 mm</output> <span data-phase=""></span></label>
+    <button class="btn" type="button" data-zoom="" aria-pressed="false">镜头近看</button>
+  </div>
+  <input id="psl-pull" class="form-range" type="range" min="0" step="0.01" value="0" aria-label="抽出距离"/>
+  <div data-ticks="" class="text-small tabular-nums" hidden aria-hidden="true"></div>
+  <span class="sr-only" aria-live="polite" data-status=""></span>
+  <script type="application/json" data-geometry="">__GEOMETRY__</script>
+</div>
+<script>
+(() => {
+  __PHASE_SCRIPT__
+  const root = document.getElementById("paper-shutter-layers");
+  const svg = root.querySelector(".card-view"), card = root.querySelector("[data-insert]");
+  const slider = root.querySelector("input"), output = root.querySelector("output");
+  const zoom = root.querySelector("[data-zoom]");
+  const p = JSON.parse(root.querySelector("[data-geometry]").textContent);
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const [cx, cy, rx, ry] = p.lens;
+  const scale = p.phaseScale ? createGratingScale(p.phaseScale) : null;
+  const wide = [-4, -4, p.sleeveWidth+p.width+8, p.sleeveHeight+8];
+  let distance = 0, close = Boolean(scale), magnification = Number(close), zoomFrame = 0, drag = null;
+  let anchor = 0, range = scale?.boundsAt(0);
+  slider.max = p.sleeveWidth;
+
+  function controls() {
+    zoom.setAttribute("aria-pressed", String(close));
+    if (!scale) return;
+    zoom.textContent = close ? "整卡抽拉" : "镜头近看";
+    zoom.removeAttribute("aria-pressed");
+    const ticks = root.querySelector("[data-ticks]");
+    ticks.hidden = false;
+    const bounds = close ? range : scale.whole;
+    root.querySelector("[data-meter]").textContent = bounds.fine ? "镜头微调" : "抽出距离";
+    slider.min = bounds.min;
+    slider.max = bounds.max;
+    scale.setTicks(ticks, bounds);
+  }
+  function drawView() {
+    const x = scale && range.fine ? anchor : distance;
+    const margin = scale ? 8 : 4;
+    const box = [x+cx-rx-margin, p.inset+cy-ry-margin, 2*(rx+margin), 2*(ry+margin)];
+    svg.setAttribute("viewBox", wide.map((v,i) => v+(box[i]-v)*magnification).join(" "));
+  }
+  function place(mm) {
+    distance = Math.max(Number(slider.min), Math.min(Number(slider.max), Math.round(mm*100)/100));
+    card.setAttribute("transform", "translate("+distance+" "+p.inset+")");
+    slider.value = distance;
+    output.value = distance.toFixed(2)+" mm";
+    const phase = scale ? scale.caption(distance) : "";
+    root.querySelector("[data-phase]").textContent = phase;
+    slider.setAttribute("aria-valuetext", [output.value,phase].filter(Boolean).join("，"));
+    drawView();
+  }
+  function save() {
+    root.querySelector("[data-status]").textContent = slider.getAttribute("aria-valuetext");
+    const modelContent = scale ? {frameCount:p.phaseScale.labels.length, pullMm:distance} : {pullMm:distance};
+    window.openai?.setWidgetState?.({modelContent, privateContent:{closeUp:close}})?.catch(() => {});
+  }
+  function finishZoom() {
+    cancelAnimationFrame(zoomFrame);
+    magnification = Number(close);
+    drawView();
+  }
+  zoom.addEventListener("click", () => {
+    close = !close;
+    if (scale && close) { anchor = distance; range = scale.boundsAt(distance); }
+    controls();
+    slider.value = distance;
+    cancelAnimationFrame(zoomFrame);
+    if (reduced.matches) finishZoom();
+    else {
+      const start = performance.now(), from = magnification;
+      function tick(now) {
+        const t = Math.min(1, (now-start)/320);
+        magnification = from+(Number(close)-from)*t*t*(3-2*t);
+        drawView();
+        if (t<1) zoomFrame = requestAnimationFrame(tick);
+      }
+      zoomFrame = requestAnimationFrame(tick);
+    }
+    save();
+  });
+  reduced.addEventListener("change", () => { if (reduced.matches) finishZoom(); });
+  slider.addEventListener("input", () => place(Number(slider.value)));
+  slider.addEventListener("change", save);
+  svg.addEventListener("pointerdown", event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    if (!(scale && close) && !card.contains(event.target)) return;
+    const fine = close && (!scale || range.fine);
+    const factor = fine ? Math.min(440, svg.clientWidth*.43)/p.stroke : svg.getScreenCTM().a;
+    drag = {id:event.pointerId, x:event.clientX, mm:distance, scale:factor};
+    svg.setPointerCapture(event.pointerId);
+    svg.setAttribute("data-grab","");
+  });
+  function move(event) {
+    if (event.pointerId === drag?.id) place(drag.mm+(event.clientX-drag.x)/drag.scale);
+  }
+  svg.addEventListener("pointermove", move);
+  svg.addEventListener("pointerup", move);
+  svg.addEventListener("lostpointercapture", () => {
+    if (!drag) return;
+    drag = null;
+    svg.removeAttribute("data-grab");
+    save();
+  });
+  function restore(state) {
+    const valid = !scale || state?.modelContent?.frameCount === p.phaseScale.labels.length;
+    const model = valid ? state?.modelContent : null;
+    let mm = model?.pullMm;
+    if (!Number.isFinite(mm) && (model?.mode === "single" || model?.mode === "pair")) {
+      mm = Number(model.pull)*p.sleeveWidth/100;
+    }
+    const restoredClose = valid ? state?.privateContent?.closeUp ?? Boolean(scale) : Boolean(scale);
+    mm = Number.isFinite(mm) ? Math.max(0, Math.min(p.sleeveWidth, mm)) : 0;
+    // The host also echoes our own saves. Keep an in-progress camera move on that echo.
+    if (card.hasAttribute("transform") && restoredClose === close && Math.abs(mm-distance)<.005) return;
+    close = restoredClose;
+    if (scale) { anchor = mm; range = scale.boundsAt(mm); }
+    controls();
+    finishZoom();
+    place(mm);
+  }
+  window.addEventListener("openai:set_globals", event => {
+    const globals = event.detail?.globals;
+    if (globals && "widgetState" in globals) restore(globals.widgetState);
+  });
+  restore(window.openai?.widgetState);
+})();
+</script>

@@ -1,0 +1,32 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+.models/
+
+# Made by the program
+/build/
+/plans/
+/idea-cards/preview/
+/output/pdf/
+/output/studio/**/*.png
+/output/studio/**/*.zip
+/visualizations/
+*.gif
+!/docs/cards.gif
+
+# Kept on this computer only
+/local/
+/design/
+/archive-mono/*
+!/archive-mono/README.md
+!/archive-mono/output/
+/archive-mono/output/grid-145/physical/*
+!/archive-mono/output/grid-145/physical/blue/
+/archive-mono/output/grid-145/physical/blue/*
+!/archive-mono/output/grid-145/physical/blue/blue-A4.pdf
+/examples/camera-shutter/open.png
+/examples/camera-shutter/sleeve-measurement.png
+.claude/

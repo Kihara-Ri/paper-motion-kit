@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f7f3">
+<title>__TITLE__ · Paper Motion Kit</title>
+<style>__STYLES__</style>
+</head>
+<body>
+<header class="mast"><div class="mast-inner">
+  <span class="brand"><i aria-hidden="true"></i>Paper Motion Kit</span>
+  <a class="print" href="print-kit.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 13h6m-6 4h6"/></svg>打印稿</a>
+</div></header>
+<main>
+  <div class="intro">
+    <h1>__TITLE__</h1>
+    <p>捏住相机右侧的纸签，慢慢向右拉开快门。</p>
+  </div>
+  <section class="bench" aria-label="相机快门抽拉预览">
+    <div class="table">
+      <div class="apparatus" id="scene">
+        <div class="slider-paper" id="tongue" aria-hidden="true"><img id="tip-art" alt=""></div>
+        <div class="camera" id="body">
+          <img id="face" draggable="false" alt="银色机顶、黑色皮纹的相机纸框">
+          <canvas id="lens" aria-label="镜头内的八枚快门叶片与鸢尾花" role="img"></canvas>
+        </div>
+        <div id="handle" role="slider" tabindex="0" aria-label="直接拖动右侧纸签" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" aria-describedby="hint"></div>
+      </div>
+    </div>
+    <div class="console">
+      <div class="instrument">
+        <div class="readout"><label for="pull">抽拉行程</label><output id="distance" for="pull">0.0 <small>mm</small></output></div>
+        <input id="pull" type="range" min="0" max="20" step="0.1" value="0" disabled>
+      </div>
+      <button class="action" type="button" id="travel" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+        <span>拉开快门</span>
+      </button>
+    </div>
+  </section>
+  <div class="caption"><span class="state" id="status" role="status">正在装入图稿…</span><span id="hint">可用左右方向键微调开度</span></div>
+  <noscript>请开启 JavaScript 以操作这张卡。</noscript>
+</main>
+<template id="font-license">__FONT_LICENSE__</template>
+<script id="build-data" type="application/json">__BUILD_DATA__</script>
+<script>__SCRIPT__</script>
+</body></html>

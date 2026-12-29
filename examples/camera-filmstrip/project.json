@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "camera-filmstrip",
+  "title": "相机单层抽拉卡",
+  "profile": "../../profiles/existing-red-sleeve.json",
+  "animation": {
+    "type": "edge-sequence",
+    "file": "insert-art.webp",
+    "panels": [
+      {"label": "快门闭合", "box_mm": [154, 3, 18, 12]},
+      {"label": "快门微开", "box_mm": [134, 3, 18, 12]},
+      {"label": "快门半开", "box_mm": [114, 3, 18, 12]},
+      {"label": "全开 · 鸢尾花", "box_mm": [94, 3, 18, 12]}
+    ]
+  }
+}

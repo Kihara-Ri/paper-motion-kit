@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "name": "iris-flower",
+  "profile": "../../profiles/demo-140x100.json",
+  "animation": {
+    "type": "iris",
+    "blades": 9
+  },
+  "description": "Geometric aperture/flower sample. Unmeasured demonstration profile, not a manufacturer template."
+}
+

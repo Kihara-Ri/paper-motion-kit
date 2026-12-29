@@ -1,0 +1,75 @@
+<div id="lever-camera" data-mode="camera">
+  <style>
+    #lever-camera .lc-modes { display:flex; flex-wrap:wrap; align-items:center; gap:.35em; }
+    #lever-camera .lc-scene { display:block; width:100%; height:clamp(185px,38vw,300px); touch-action:pan-y; user-select:none; cursor:grab; }
+    #lever-camera .lc-scene[data-grab] { cursor:grabbing; }
+    #lever-camera .lc-cover,#lever-camera .lc-works { transition:opacity .24s ease; }
+    #lever-camera .lc-works { opacity:0; }
+    #lever-camera[data-mode="inside"] .lc-cover { opacity:0; }
+    #lever-camera[data-mode="inside"] .lc-works { opacity:1; }
+    #lever-camera .lc-meter { display:flex; align-items:baseline; flex-wrap:wrap; justify-content:space-between; gap:.4em; }
+    #lever-camera .lc-scale { position:relative; margin:0 .6em; height:2.9em; }
+    #lever-camera .lc-scale span { position:absolute; white-space:nowrap; text-align:center; transform:translateX(-50%); }
+    #lever-camera .lc-scale span:first-child { transform:none; text-align:left; }
+    #lever-camera .lc-scale span:last-child { transform:translateX(-75%); }
+    #lever-camera .lc-scale small { display:block; font:inherit; color:var(--muted-foreground); }
+    #lever-camera .lc-values { font-variant-numeric:tabular-nums; }
+    @media(prefers-reduced-motion:reduce){ #lever-camera .lc-cover,#lever-camera .lc-works {transition:none;} }
+  </style>
+  <div class="lc-modes" role="group" aria-label="观看位置">
+    <button class="btn" type="button" data-view="camera" aria-pressed="true">相机正面</button>
+    <button class="btn" type="button" data-view="lens" aria-pressed="false">镜头近看</button>
+    <button class="btn" type="button" data-view="whole" aria-pressed="false">整卡抽拉</button>
+    <button class="btn" type="button" data-view="inside" aria-pressed="false">看传动</button>
+  </div>
+  <svg class="lc-scene" viewBox="-10 -8 216 116" role="img" aria-label="固定的相机封套和右侧拉卡，可左右拖动" aria-describedby="lc-stage">
+    <defs>
+      <clipPath id="lc-material"><path d="__FACE_PATH__" clip-rule="evenodd"/></clipPath>
+      <clipPath id="lc-card-cut"><path d="__CARD_PATH__"/></clipPath>
+    </defs>
+    <path d="__BACK_PATH__" fill="#ada391" transform="translate(0 .85)"/>
+    <path d="__BACK_PATH__" fill="#d9cfbd" stroke="#817a6d" stroke-width=".24"/>
+    <g data-card="">
+      <path d="__CARD_PATH__" fill="#f8efdf" stroke="#86775e" stroke-width=".28" stroke-linejoin="round"/>
+      <g clip-path="url(#lc-card-cut)" fill="#5e5345" font-family="system-ui,sans-serif">__MARKS__</g>
+      <path d="M183.5 51h7m-2.8-2.6 2.8 2.6-2.8 2.6" fill="none" stroke="#6b5037" stroke-width=".75" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g class="lc-works" pointer-events="none">
+      <path d="__TRACK_PATH__" data-track="" fill="none" stroke="#925b2c" stroke-width=".32" stroke-dasharray="1.3 1.1"/>
+      <path d="__LEVER_GUIDE_HOLE__" fill="none" stroke="#887b67" stroke-width=".3" stroke-dasharray="1.6 1.4"/>
+      <g transform="translate(__PIVOT__)"><g data-crank="">
+        <path d="__CRANK_PATH__" fill="#b45e38" fill-rule="evenodd" stroke="#663a2c" stroke-width=".26"/>
+        <circle r=".8" fill="#40423d"/><circle cx="__LONG__" r=".65" fill="#442f24"/>
+      </g></g>
+    </g>
+    <g data-shuttle="" pointer-events="none">
+      <path d="__SHUTTLE_PATH__" fill="#e6d8b9" fill-rule="evenodd" stroke="#756a55" stroke-width=".22"/>
+      <image data-ink="" href="__INK__" x="__INK_X__" y="__INK_Y__" width="__INK_W__" height="__INK_H__" preserveAspectRatio="none"/>
+    </g>
+    <g class="lc-works" pointer-events="none">
+      <path data-spring="" d="__SPRING_PATH__" fill="#747e6f" stroke="#414c41" stroke-width=".23"/>
+      <circle data-short-pin="" r=".51" fill="#533426"/>
+      <path d="__GLASS_PATH__" fill="none" stroke="#617267" stroke-width=".3" stroke-dasharray="1.3 1.3"/>
+    </g>
+    <g class="lc-cover" pointer-events="none">
+      <g clip-path="url(#lc-material)">
+        <path d="__BACK_PATH__" fill="__PAPER__"/>
+        <image data-camera="" href="__PHOTO__" y="__PHOTO_Y__" width="__PHOTO_W__" height="__PHOTO_H__" preserveAspectRatio="none"/>
+      </g>
+      <path d="__BACK_PATH__" fill="none" stroke="#7a7365" stroke-width=".22"/>
+    </g>
+  </svg>
+  <div class="lc-controls">
+    <div class="lc-meter lc-values">
+      <label class="form-label" for="lc-pull">抽卡 <output for="lc-pull" data-distance="">0 mm</output></label>
+      <span class="text-small" id="lc-stage"><span data-phase="">闭合</span> · 印片 <output for="lc-pull" data-shift="">0.00 mm</output></span>
+    </div>
+    <input class="form-range" id="lc-pull" type="range" min="0" max="__WITHDRAWN__" step="0.1" value="0" aria-label="抽卡距离"/>
+    <div class="lc-scale text-small tabular-nums" aria-hidden="true">__TICKS__</div>
+    <span class="sr-only" role="status" data-announcement=""></span>
+  </div>
+  <script type="application/json" data-model="">__MODEL__</script>
+</div>
+<script>
+__CONTROLLER__
+</script>

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "camera-shutter",
+  "title": "相机 · 单层光栅抽拉卡",
+  "preview_alias": "single-layer",
+  "profile": "../../profiles/existing-red-sleeve.json",
+  "preview_focus_mm": [76.35, 33.2, 48, 48],
+  "animation": {
+    "type": "radial-reveal",
+    "files": ["closed-art.webp", "open-art.webp"],
+    "source_lens_mm": [97.5, 56.45, 14.05, 14.3],
+    "lens_mm": [99.35, 57.2, 20.2, 20.56],
+    "stroke_mm": 2.0
+  }
+}

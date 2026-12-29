@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "name": "short-stroke-print-collection",
+  "title": "短周期印纹对照",
+  "preview_alias": "short-stroke",
+  "profile": "../../profiles/existing-red-sleeve.json",
+  "animation": {
+    "type": "stock-collection",
+    "camera": "wide-slit-radial.json"
+  }
+}

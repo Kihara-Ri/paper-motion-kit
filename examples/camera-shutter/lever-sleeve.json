@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "camera-shutter-long-pull",
+  "title": "长行程抽拉相机",
+  "mechanism": "lever-sleeve",
+  "preview_alias": "long-pull",
+  "profile": "../../profiles/camera-four-frame.json",
+  "animation": {
+    "type": "shutter-frames",
+    "artwork": "open-art.webp",
+    "blade_grain": "blade-grain.png",
+    "source_lens_mm": [97.5, 56.45, 14.05, 14.3],
+    "lens_mm": [99.35, 57.2, 20.2, 20.56]
+  }
+}

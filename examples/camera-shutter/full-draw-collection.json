@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "stock-panorama-collection",
+  "title": "整张抽出的竖栅卡",
+  "preview_alias": "panoramas",
+  "profile": "../../profiles/existing-red-sleeve.json",
+  "animation": {
+    "type": "stock-collection",
+    "layout": "full-draw",
+    "camera": "wide-slit-radial.json"
+  }
+}

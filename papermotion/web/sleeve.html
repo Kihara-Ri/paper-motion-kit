@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9f5">
+  <title>__TITLE__ · Paper Motion Kit</title>
+  <style>__STYLES__</style>
+</head>
+<body>
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="file" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7zM14 3v5h4M9 13h6m-6 4h6"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="turn" viewBox="0 0 24 24"><path d="M7 8V5h11v11h-3M4 9h10v11H4zM19 19c2-1 3-3 2-6"/></symbol>
+  <symbol id="strips" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM7 5v14m5-14v14m5-14v14"/></symbol>
+</svg>
+<header class="mast"><div class="mast-inner">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Paper Motion Kit</div>
+  <a class="print-link" href="__PRINT_HREF__" target="__PRINT_TARGET__" rel="noopener"><svg aria-hidden="true"><use href="#file"/></svg>__PRINT_LABEL__</a>
+</div></header>
+<main>
+  <div class="intro">
+    <h1>__TITLE__</h1>
+    <p>__INSTRUCTION__</p>
+  </div>
+  <section class="bench" aria-label="抽拉预览">
+    <div class="mat">
+      <div class="mat-tools">
+        <p class="status"><i aria-hidden="true"></i><span id="status" role="status">正在加载图稿…</span></p>
+        <div class="modes" role="group" aria-label="预览视图">
+          <button id="wide" type="button" aria-pressed="true" disabled>整卡抽拉</button>
+          <button id="detail" type="button" aria-pressed="false" disabled>__DETAIL_LABEL__</button>
+          <button id="focus" type="button" aria-pressed="false" hidden disabled>局部放大</button>
+        </div>
+      </div>
+      <canvas id="view" role="img" aria-label="固定纸套和可以向右拖出的内页" aria-describedby="phase">请使用下面的按钮或滑杆操作。</canvas>
+      <div class="mat-caption"><span id="geometry"></span><span id="phase" role="status"></span></div>
+    </div>
+    <div class="console">
+      <div class="instrument">
+        <div class="meter-head">
+          <label for="pull">抽出距离</label><output id="distance" for="pull">0.00 <small>mm</small></output>
+        </div>
+        <input id="pull" type="range" min="0" max="1" step="0.01" value="0" disabled aria-describedby="phase">
+        <div class="range-notes" aria-hidden="true"><span>收拢</span><span id="range-end">完全取出</span></div>
+        <div id="phase-ticks" aria-hidden="true" hidden></div>
+      </div>
+      <div class="actions">
+        <button class="action primary" id="travel" type="button" __HIDE_TRAVEL__ disabled>
+          <svg aria-hidden="true"><use href="#arrow"/></svg><span>抽出内页</span>
+        </button>
+        <button class="action secondary" id="flip" type="button" disabled>
+          <svg aria-hidden="true"><use href="#turn"/></svg><span>翻看背面</span>
+        </button>
+        <button class="action secondary" id="frame" type="button" hidden disabled>
+          <svg aria-hidden="true"><use href="#strips"/></svg><span>切换一帧</span>
+        </button>
+      </div>
+    </div>
+  </section>
+  <p class="help" id="help">__HELP__</p>
+  <noscript>请开启 JavaScript 以操作抽拉预览。</noscript>
+</main>
+<template id="font-license">__FONT_LICENSE__</template>
+<script id="build-data" type="application/json">__BUILD_DATA__</script>
+<script>__SCRIPT__</script>
+</body></html>

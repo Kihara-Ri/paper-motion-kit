@@ -1,0 +1,12 @@
+{
+  "name": "demo-140x100-unverified",
+  "insert_width_mm": 140.0,
+  "insert_height_mm": 100.0,
+  "window_mm": [45.0, 15.0, 70.0, 70.0],
+  "frame_count": 4,
+  "slit_width_mm": 0.4,
+  "target_dpi": 600,
+  "pull_direction": "right",
+  "max_pull_mm": 3.2
+}
+

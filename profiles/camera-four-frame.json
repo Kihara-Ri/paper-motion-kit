@@ -1,0 +1,16 @@
+{
+  "name": "camera-four-frame-cut-sleeve",
+  "insert_width_mm": 179,
+  "insert_height_mm": 97,
+  "window_mm": [14.5, 17.3, 151.6, 66.5],
+  "frame_count": 4,
+  "slit_width_mm": 1.01,
+  "target_dpi": 300,
+  "max_pull_mm": 4.04,
+  "sleeve": {
+    "width_mm": 180,
+    "height_mm": 100,
+    "grid_origin_mm": 14.5,
+    "color": "#e90304"
+  }
+}

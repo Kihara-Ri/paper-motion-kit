@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "mechanism": "studio",
+  "settings": {
+    "mode": "view-rotate",
+    "width": 145,
+    "height": 105,
+    "count": 3,
+    "pitch": 3,
+    "opening": 0.7,
+    "angle": 0,
+    "phase": 0,
+    "cycles": 12,
+    "fov": 24,
+    "gap": 10,
+    "distance": 360,
+    "secondPitch": 5,
+    "secondAngle": 90,
+    "secondOpening": 2,
+    "dpi": 600,
+    "formula": "0",
+    "secondFormula": "0.5*x"
+  },
+  "frames": [
+    "source-00.png",
+    "source-01.png",
+    "source-02.png",
+    "source-03.png",
+    "source-04.png",
+    "source-05.png"
+  ]
+}

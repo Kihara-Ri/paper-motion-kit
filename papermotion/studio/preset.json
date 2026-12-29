@@ -1,0 +1,7 @@
+{
+  "id": "grid-145",
+  "width": 145, "height": 105, "count": 3,
+  "pitch": 1.768, "opening": 0.370, "phase": 0,
+  "angle": 0, "formula": "0", "origin": "center",
+  "motion": "film-right", "dpi": 600
+}

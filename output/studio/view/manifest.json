@@ -1,0 +1,45 @@
+{
+  "outputs": {
+    "source-01": "source-01.png",
+    "source-00": "source-00.png",
+    "source-02": "source-02.png",
+    "studio": "studio.json",
+    "studio-2L": "studio-2L.pdf",
+    "interlaced": "interlaced.png",
+    "mask1": "mask1.png",
+    "studio-A4": "studio-A4.pdf"
+  },
+  "project": "Optical Studio",
+  "mechanism": "studio",
+  "profile": {
+    "mode": "view",
+    "width": 145,
+    "height": 105,
+    "count": 3,
+    "pitch": 3,
+    "opening": 0.7,
+    "angle": 0,
+    "phase": 0,
+    "cycles": 24,
+    "fov": 24,
+    "gap": 6,
+    "distance": 400,
+    "secondPitch": 5,
+    "secondAngle": 90,
+    "secondOpening": 2,
+    "dpi": 600,
+    "formula": "0",
+    "secondFormula": "0"
+  },
+  "calibration_status": "UNVERIFIED_PHYSICAL_SAMPLE",
+  "output_sha256": {
+    "source-01.png": "4ce3041f888cf7f76f13b51b26a1e81d3944f30da81f27c5264850fbab8bb10d",
+    "source-00.png": "878ad3532d5a667bd1a1df04cd801c67782ba8b7d47a4f444e276cd01797f708",
+    "source-02.png": "7da7b966259fd474d0ffca4aff6e41b0b7683fc34ce047f750d518bc16cea843",
+    "studio.json": "556985c74bae8492201ef77bb9ea0ad3686d3d6b80002962e05d5fb7de3dda08",
+    "studio-2L.pdf": "11337523acc09c55436da6828234fc6fb56ba4be91d44d581eedb173ca15ec77",
+    "interlaced.png": "58629ced79948b132ef2a78fffd2e8c88a0e50e711de0c6ce040bfefc285faa6",
+    "mask1.png": "278c1a82ca74dac304e6802f4e09716294412f24c4f7b525a3f0262b34558ae6",
+    "studio-A4.pdf": "355e04efe79f793807ebb69ebbc61ea13994f2f913990f67d189dd5ba79e4d91"
+  }
+}

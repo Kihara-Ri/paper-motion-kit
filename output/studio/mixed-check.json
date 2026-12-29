@@ -1,0 +1,78 @@
+{
+  "rotate-view": [
+    {
+      "group": 0,
+      "frame": 0,
+      "visible": 15448,
+      "mae": 0.0
+    },
+    {
+      "group": 0,
+      "frame": 1,
+      "visible": 16563,
+      "mae": 0.0
+    },
+    {
+      "group": 0,
+      "frame": 2,
+      "visible": 16111,
+      "mae": 0.0
+    },
+    {
+      "group": 1,
+      "frame": 0,
+      "visible": 17852,
+      "mae": 0.0
+    },
+    {
+      "group": 1,
+      "frame": 1,
+      "visible": 16828,
+      "mae": 0.0
+    },
+    {
+      "group": 1,
+      "frame": 2,
+      "visible": 17082,
+      "mae": 0.0
+    }
+  ],
+  "view-rotate": [
+    {
+      "group": 0,
+      "frame": 0,
+      "visible": 16091,
+      "mae": 0.0
+    },
+    {
+      "group": 0,
+      "frame": 1,
+      "visible": 16253,
+      "mae": 0.0
+    },
+    {
+      "group": 0,
+      "frame": 2,
+      "visible": 16162,
+      "mae": 0.0
+    },
+    {
+      "group": 1,
+      "frame": 0,
+      "visible": 16289,
+      "mae": 0.0
+    },
+    {
+      "group": 1,
+      "frame": 1,
+      "visible": 16349,
+      "mae": 0.0
+    },
+    {
+      "group": 1,
+      "frame": 2,
+      "visible": 16284,
+      "mae": 0.0
+    }
+  ]
+}

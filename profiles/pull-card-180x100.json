@@ -1,0 +1,20 @@
+{
+  "name": "pull-card-180x100-proof-1",
+  "insert_width_mm": 179,
+  "insert_height_mm": 97,
+  "window_mm": [16, 17.5, 150, 66],
+  "frame_count": 2,
+  "slit_width_mm": 2,
+  "target_dpi": 300,
+  "pull_direction": "right",
+  "max_pull_mm": 12,
+  "sleeve": {
+    "width_mm": 180,
+    "height_mm": 100,
+    "guide_play_mm": 0.6,
+    "fold_gap_mm": 0.8,
+    "flap_mm": 8,
+    "notch_mm": 7,
+    "color": "#c52439"
+  }
+}
