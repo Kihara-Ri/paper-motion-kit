@@ -44,7 +44,7 @@ def build(out):
         if any(out.iterdir()) and not (out/"worker.js").exists():
             raise SystemExit(f"{out} is not a previous build")
         shutil.rmtree(out)
-    shutil.copytree(ROOT/"papermotion/studio", out, ignore=shutil.ignore_patterns(".DS_Store"))
+    shutil.copytree(ROOT/"papermotion/studio", out, ignore=shutil.ignore_patterns(".DS_Store", "kg.*"))
     for name in ("engine.js", "worker.js"):
         shutil.copy(HERE/name, out/name)
     page = (out/"index.html").read_text(encoding="utf-8")

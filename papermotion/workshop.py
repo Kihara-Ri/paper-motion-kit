@@ -3,6 +3,7 @@ import base64
 import hashlib
 import io
 import json
+import re
 import threading
 import time
 import zipfile
@@ -198,6 +199,9 @@ def respond(data,export):
         return buf.getvalue()
 
 
+KG = ASSETS.parents[1]/"output/kg"      # print files written by idea-cards/kg.py
+
+
 class StudioHandler(BaseHTTPRequestHandler):
     lock=threading.Lock()
     analysis_lock=threading.Lock()
@@ -218,10 +222,22 @@ class StudioHandler(BaseHTTPRequestHandler):
         file=file.lstrip("/") or "index.html"
         if file.startswith("plans") or file=="on-screen.json":
             return self.send_plans(file,query)
+        if file=="kg.json" or file.startswith("kg/"):
+            return self.send_kg(file)
         if file not in {p.relative_to(ASSETS).as_posix() for p in ASSETS.rglob("*") if p.is_file()}:
             return self.send_error(404)
         import mimetypes
         self.send((ASSETS/file).read_bytes(),mimetypes.guess_type(file)[0] or "application/octet-stream")
+
+    def send_kg(self,file):
+        if self.headers.get("Host")!=f"127.0.0.1:{self.server.server_port}":
+            return self.send_error(403)
+        if file=="kg.json":
+            report=KG/"report.json"
+            return self.send(report.read_bytes() if report.is_file() else b"{}","application/json")
+        if re.fullmatch(r"kg/(raster|static|calibration)/KG-[\w-]+\.jpg",file) and (KG/file[3:]).is_file():
+            return self.send((KG/file[3:]).read_bytes(),"image/jpeg")
+        self.send_error(404)
 
     def send_plans(self,file,query):
         if self.headers.get("Host")!=f"127.0.0.1:{self.server.server_port}":

@@ -567,3 +567,5 @@ Promise.all(['preset.json','cards/cards.json'].map(u=>fetch(u).then(r=>r.json())
   setInterval(listen,1500);document.addEventListener('visibilitychange',listen);
   const b=$('shelf').querySelector('[aria-pressed=true]');$('shelf').scrollLeft=b.offsetLeft-$('shelf').offsetLeft-150;
 }).catch(()=>notice('卡片没有载入，请刷新页面。'));
+// KG print files live on this computer, so the public static page has no such link.
+if(typeof engine==='undefined')document.getElementById('kgLink').hidden=false;
