@@ -24,7 +24,7 @@ def answer(url, text):
         if url == "/quality":
             from papermotion.advisor import compare
             return json.dumps(compare(*read_job(data)), allow_nan=False).encode(), "application/json"
-        kind = "application/json" if url == "/render" else "application/pdf" if data.get("paper") else "application/zip"
+        kind = "application/json" if url == "/render" else "image/jpeg" if data.get("sheet") else "application/pdf" if data.get("paper") else "application/zip"
         return respond(data, url == "/export"), kind
     except (ValueError, TypeError, KeyError, OSError, OverflowError, Image.DecompressionBombError) as e:
         return None, str(e)

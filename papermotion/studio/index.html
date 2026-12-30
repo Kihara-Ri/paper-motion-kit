@@ -7,7 +7,6 @@
   <nav aria-label="工作区">
     <button data-tab="make" aria-pressed="true">做卡</button>
     <button data-tab="check" aria-pressed="false">检查</button>
-    <a href="kg.html" id="kgLink" hidden>KG 打印</a>
   </nav>
   <button id="upload" class="import">导入我的图片</button>
   <input type="file" accept="image/*" multiple hidden id="files">
@@ -140,12 +139,36 @@
     <div class="print">
       <button class="flag" id="qualityLink" data-tab="check"></button>
       <h2>打印</h2>
-      <div class="papers" id="papers" role="group" aria-label="纸张">
+      <div id="sheets">
+        <p class="note" id="filmCheck">光栅版按周期 1.768 mm 的膜制版。先核对你的膜，不一样请选“自己印膜”。</p>
+        <div class="sizes" id="sizes" role="group" aria-label="相纸尺寸">
+          <button data-size="KG" aria-pressed="true"><b>KG</b><span>152×102</span></button>
+          <button data-size="L" aria-pressed="false"><b>L 判</b><span>127×89</span></button>
+          <button data-size="2L" aria-pressed="false"><b>2L</b><span>178×127</span></button>
+          <button data-size="hagaki" aria-pressed="false"><b>明信片</b><span>148×100</span></button>
+          <button data-size="A4" aria-pressed="false"><b>A4</b><span>297×210</span></button>
+        </div>
+        <p id="about"></p>
+        <div class="chips" id="variants" role="group" aria-label="版本">
+          <button data-variant="raster" aria-pressed="true">光栅版（盖膜）</button><button data-variant="static" aria-pressed="false">静态版</button>
+        </div>
+        <div class="multi">
+          <button id="multi" class="link" aria-pressed="false">选多张一起下载</button>
+          <button id="pickAll" class="link" hidden>全选</button><button id="pickNone" class="link" hidden>清空</button>
+        </div>
+      </div>
+      <div class="papers" id="papers" role="group" aria-label="纸张" hidden>
         <button data-paper="A4" aria-pressed="true"><i class="a4"></i><b>A4</b><span>一页两张</span></button>
         <button data-paper="2L" aria-pressed="false"><i class="l2"></i><b>2L 相纸</b><span>一页一张</span></button>
       </div>
       <button id="download" class="go" disabled>正在准备</button>
       <p id="print"></p>
+      <details id="lab"><summary>冲印设置与校准</summary>
+        <p>下单选同一尺寸，自動補正なし、白フチなし、日付印字なし。冲印可能放大裁边，先印校准片，量横尺，把实测值填在这里。</p>
+        <div class="grid"><label>横尺实测<span><input id="ruler" type="number" value="100" min="95" max="105" step="0.1"> mm</span></label></div>
+        <button id="calibrate" class="link">下载两张校准片</button>
+      </details>
+      <button id="pdf" class="link" disabled>A4 PDF 打印稿</button>
       <button id="bundle" class="link" disabled>下载全部文件</button>
       <span id="ready" class="sr" role="status">载入中</span>
     </div>
@@ -155,5 +178,5 @@
 </main>
 <div id="alert" role="alert" hidden></div>
 <div id="news" role="status" hidden><span></span><button id="newsShow">看看</button><button id="newsLater">稍后</button></div>
-<script src="advisor.js"></script><script src="studio.js"></script>
+<script src="zip.js"></script><script src="advisor.js"></script><script src="studio.js"></script>
 </html>

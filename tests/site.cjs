@@ -22,8 +22,10 @@ try{
   await page.goto(url);await page.waitForFunction(()=>state?.frames);console.log('first picture',Date.now()-t,'ms');
   await ready();assert.equal(await page.textContent('#ready'),'已生成');console.log('ready to print',Date.now()-t,'ms');
   await checked();console.log('checked',Date.now()-t,'ms');
+  assert.equal(await page.locator('#shelf button').count(),6);assert.ok(await page.isVisible('#shelf .add'));   // examples only
   const pull=async(sel,name)=>{const w=page.waitForEvent('download',{timeout:60000});await page.click(sel);const d=await w;assert.match(d.suggestedFilename(),name);return fs.readFileSync(await d.path())};
-  const pdf=await pull('#download',/^山手线 A4\.pdf$/);assert.equal(pdf.subarray(0,5).toString(),'%PDF-');
+  const jpg=await pull('#download',/^13-山手线-KG\.jpg$/);assert.equal(jpg.readUInt16BE(0),0xFFD8);
+  const pdf=await pull('#pdf',/^山手线 A4\.pdf$/);assert.equal(pdf.subarray(0,5).toString(),'%PDF-');
   const zip=await pull('#bundle',/\.zip$/);assert.equal(zip.subarray(0,2).toString(),'PK');
   if(process.env.OUT){fs.writeFileSync(process.env.OUT+'/site.pdf',pdf);fs.writeFileSync(process.env.OUT+'/site.zip',zip)}
 

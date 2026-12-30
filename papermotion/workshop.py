@@ -3,7 +3,6 @@ import base64
 import hashlib
 import io
 import json
-import re
 import threading
 import time
 import zipfile
@@ -16,7 +15,7 @@ from reportlab.lib.units import mm
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen.canvas import Canvas
 
-from . import plans
+from . import photo, plans
 from .optics import ASSETS, CARDS, SAMPLES, encode, expression, artwork, motions, settings
 
 
@@ -176,6 +175,13 @@ def read_job(data):
 
 def respond(data,export):
     s,images=read_job(data)
+    want=data.get("sheet")
+    if export and want:                 # one picture for one sheet
+        scale=float(want.get("ruler",100))/100
+        paper=want.get("paper")
+        if want.get("calibration"):
+            return photo.jpeg(photo.calibration(paper,want["calibration"],scale))
+        return photo.jpeg(photo.sheet(s,images,paper,want.get("variant","raster"),scale,int(want.get("frame",0))))
     if not export:
         layers=encode(s,images,True)
         return json.dumps(dict(layers={k:png(v) for k,v in layers.items()},
@@ -199,9 +205,6 @@ def respond(data,export):
         return buf.getvalue()
 
 
-KG = ASSETS.parents[1]/"output/kg"      # print files written by idea-cards/kg.py
-
-
 class StudioHandler(BaseHTTPRequestHandler):
     lock=threading.Lock()
     analysis_lock=threading.Lock()
@@ -222,22 +225,10 @@ class StudioHandler(BaseHTTPRequestHandler):
         file=file.lstrip("/") or "index.html"
         if file.startswith("plans") or file=="on-screen.json":
             return self.send_plans(file,query)
-        if file=="kg.json" or file.startswith("kg/"):
-            return self.send_kg(file)
         if file not in {p.relative_to(ASSETS).as_posix() for p in ASSETS.rglob("*") if p.is_file()}:
             return self.send_error(404)
         import mimetypes
         self.send((ASSETS/file).read_bytes(),mimetypes.guess_type(file)[0] or "application/octet-stream")
-
-    def send_kg(self,file):
-        if self.headers.get("Host")!=f"127.0.0.1:{self.server.server_port}":
-            return self.send_error(403)
-        if file=="kg.json":
-            report=KG/"report.json"
-            return self.send(report.read_bytes() if report.is_file() else b"{}","application/json")
-        if re.fullmatch(r"kg/(raster|static|calibration)/KG-[\w-]+\.jpg",file) and (KG/file[3:]).is_file():
-            return self.send((KG/file[3:]).read_bytes(),"image/jpeg")
-        self.send_error(404)
 
     def send_plans(self,file,query):
         if self.headers.get("Host")!=f"127.0.0.1:{self.server.server_port}":
@@ -282,7 +273,7 @@ class StudioHandler(BaseHTTPRequestHandler):
                 else:
                     data=respond(req,self.path=="/export")
                     if self.path=="/export":
-                        kind="application/pdf" if req.get("paper") else "application/zip"
+                        kind="image/jpeg" if req.get("sheet") else "application/pdf" if req.get("paper") else "application/zip"
         except (ValueError,TypeError,KeyError,OSError,OverflowError,Image.DecompressionBombError) as e:
             return self.send(str(e).encode(),"text/plain; charset=utf-8",400)
         self.send(data,kind)

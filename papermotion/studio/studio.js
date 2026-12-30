@@ -21,6 +21,17 @@ const inputs=all('#custom input');
 const defaults=Object.fromEntries(inputs.map(el=>[el.id,el.value]));
 let preset, cards=[], film='own', first='slide', second='', paper='A4';
 let groups=[], mine=[null,null], active=0, view='clean', editing=false;
+const ABOUT={                                          // size names are what photo labs call them, not a brand
+  KG:'152 × 102 mm，常说的 6 寸照片（约 4×6 英寸）。日本叫 KG，如しまうまプリント用 FUJICOLOR 相纸。',
+  L:'127 × 89 mm，5 寸照片。放不下光栅卡，只能印静态版。',
+  '2L':'178 × 127 mm，7 寸照片。卡片四周留白较多，要自己裁。',
+  hagaki:'148 × 100 mm，日本明信片尺寸。高度只比卡面图案多 1 mm，裁边余量很小。',
+  A4:'210 × 297 mm，常见的打印纸，也可冲 A4 相纸。一张放一个画面，要自己裁。'
+};
+let size_='KG', variant='raster', multi=false;
+const EXAMPLES=['06','13','15','16','17','24'];        // what visitors of the public page get; they bring their own
+const picked=new Set(), KEY={17:2,18:2,19:2,23:2,27:2};  // the frame a still card shows
+const PAPER={KG:[152,102],L:[127,89],'2L':[178,127],hagaki:[148,100],A4:[297,210]};
 let sent=[], touched=false, shown=0, state, revision=0, timer, playing, busy=false;
 
 const mode=()=>film==='own'?'fixed':!second?first:first==='slide'&&second==='slide'?'nested':first+'-'+second;
@@ -141,14 +152,23 @@ function paint(){
 function shelf(){
   const box=$('shelf');box.replaceChildren();
   const own=mine[track()]||mine[0]||mine[1];
-  for(const c of [...(own?[{no:'mine',title:own.title,src:own.frames[0]}]:[]),...sent.map(p=>({no:p.id,title:p.title,src:planFrame(p,0),plan:p})),...cards]){
+  for(const c of [...(own?[{no:'mine',title:own.title,src:own.frames[0]}]:[]),...sent.map(p=>({no:p.id,title:p.title,src:planFrame(p,0),plan:p})),...(online?cards.filter(c=>EXAMPLES.includes(c.no)):cards)]){
     const b=document.createElement('button'),im=new Image();
     b.dataset.no=c.no;im.src=c.src||`cards/${c.no}.webp`;im.alt='';im.loading='lazy';b.append(im);
     if(c.plan){const tag=document.createElement('i');tag.textContent='AI';b.append(tag)}
     b.append(c.title);
-    b.onclick=()=>c.plan?openPlan(c.plan):choose(c.no==='mine'?{...own,frames:[...own.frames]}:fromCard(c));
+    b.onclick=()=>{
+      if(multi&&film==='own'){picked.has(c.no)?picked.delete(c.no):picked.add(c.no);return picks()}
+      c.plan?openPlan(c.plan):choose(c.no==='mine'?{...own,frames:[...own.frames]}:fromCard(c));
+    };
     box.append(b);
   }
+  if(online){                                          // not a card, so it is not a button that picking would count
+    const add=document.createElement('div');add.className='add';add.tabIndex=0;add.setAttribute('role','button');add.textContent='＋ 用我的图片';
+    add.onclick=()=>$('files').click();add.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();add.onclick()}};
+    box.prepend(add);
+  }
+  picks();
 }
 function choose(group){
   if(location.search)history.replaceState(null,'',location.pathname);
@@ -297,8 +317,9 @@ function schedule(applied=false){
 }
 function buttons(){
   const ok=$('ready').textContent==='已生成'&&!busy;
-  $('download').disabled=$('bundle').disabled=!ok;
-  $('download').textContent=busy?'正在制作':ok?'下载打印稿':$('ready').textContent==='未更新'?'改好参数后可下载':online&&!engine.ready?'正在载入制版程序':'正在准备';
+  $('bundle').disabled=$('pdf').disabled=!ok;
+  $('download').disabled=!ok||film==='own'&&(multi&&!picked.size||variant==='raster'&&!fits(size_));
+  if(!busy)$('download').textContent=ok?label():$('ready').textContent==='未更新'?'改好参数后可下载':online&&!engine.ready?'正在载入制版程序':'正在准备';
 }
 function size(){
   const {s,interlaced:p}=state;
@@ -328,7 +349,6 @@ function notes(){
   l2.querySelector('span').textContent=small?'一页一张':'放不下这个尺寸';
   if(!small&&paper==='2L')paper='A4';
   press(all('#papers button'),b=>b.dataset.paper===paper);
-  $('print').textContent='打印时选“实际大小 100%”，印好先量一下 100 mm 标尺。';
   const steps=[];
   axes.forEach((kind,j)=>{
     const page=`第 ${j+2} 页`,parts=j?2:s.count,pitch=j?s.secondPitch:s.pitch;
@@ -371,6 +391,7 @@ function render(){
   function layer(j){
     const kind=axes[j],p=j?b:t;
     ctx.save();
+    if(view!=='mask')ctx.globalAlpha=.58;              // brighter than the real film, so the picture can be seen
     if(kind==='rotate')ctx.rotate(2*Math.PI*p/s.cycles);
     else if(kind!=='view'){
       const angle=j?s.secondAngle*Math.PI/180:a,shift=p*(j?s.secondPitch:s.pitch)*px;
@@ -457,7 +478,7 @@ function machine(shift=0,exact=false){                                    // fil
   $('error').value=$('tilt').value=0;
   $('views').querySelector('[data-view=half]').hidden=radial||far;
   if((radial||far)&&view==='half')look('full');
-  shape();change();
+  shape();change();sheets();
   for(const id of before)if(!$(id).hidden)reveal($(id),id==='own'?-24:id==='custom'?24:0,id==='own'||id==='custom'?0:-8);
   const now=canvas.getBoundingClientRect();             // a second row of controls makes the card smaller
   if(!calm()&&!arriving&&old.width&&now.width&&Math.abs(old.width-now.width)>1)
@@ -541,10 +562,75 @@ $('upload').onclick=()=>$('files').click();
 for(const id of ['files','file'])$(id).onchange=async()=>{const list=[...$(id).files];$(id).value='';await bring(list,id==='file')};
 
 /* downloads */
-async function save(single){
+const scale=()=>$('ruler').valueAsNumber/100||1;
+const fits=paper=>PAPER[paper][0]>=145/scale()-6&&PAPER[paper][1]>=105/scale()-6;   // as in photo.py
+function label(){
+  if(film!=='own')return '下载打印稿';
+  if(multi)return picked.size?`下载 ${picked.size} 张图片（ZIP）`:'在下面点选卡片';
+  return variant==='raster'&&!fits(size_)?'这个尺寸放不下光栅卡':'下载图片';
+}
+function picks(){
+  all('#shelf button').forEach(b=>b.classList.toggle('picked',multi&&film==='own'&&picked.has(b.dataset.no)));
+  $('pickAll').hidden=$('pickNone').hidden=!multi;
+  buttons();
+}
+function sheets(){                                     // the print panel follows the film and the choices in it
+  const own=film==='own';
+  $('sheets').hidden=$('lab').hidden=$('pdf').hidden=!own;$('papers').hidden=own;
+  press(all('#sizes button'),b=>b.dataset.size===size_);press(all('#variants button'),b=>b.dataset.variant===variant);
+  all('#sizes button').forEach(b=>b.classList.toggle('no',variant==='raster'&&!fits(b.dataset.size)));
+  $('about').textContent=ABOUT[size_];$('filmCheck').hidden=variant!=='raster';
+  $('print').textContent=!own?'打印时选“实际大小 100%”，印好先量一下 100 mm 标尺。':
+    variant==='raster'&&!fits(size_)?'145 × 105 mm 的卡放不进去，缩小会对不上膜。换大一号，或下载静态版。':'每张图一个 JPEG 文件，印一张纸。';
+  picks();
+}
+function hand(blob,name){
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+async function picture(data,sheet){
+  const res=await request('/export',{...data,sheet:{paper:size_,ruler:$('ruler').valueAsNumber,...sheet}});
+  return new Uint8Array(await (await res.blob()).arrayBuffer());
+}
+function chosen(){                                     // every picked card, as it would be asked for
+  return all('#shelf button').filter(b=>picked.has(b.dataset.no)).map(b=>{
+    const no=b.dataset.no,plan=sent.find(p=>p.id===no),card=cards.find(c=>c.no===no),current=groups[0].no===no;
+    if(plan&&plan.settings.mode!=='fixed')throw Error(`“${plan.title}”要自己印膜，不能和别的一起下载。`);
+    const g=current?groups[0]:no==='mine'?mine[0]||mine[1]:card?fromCard(card):
+      {title:plan.title,frames:[0,1,2].map(i=>planFrame(plan,i))};
+    const artShift=current?advisor.shift:plan?.settings.artShift||0;
+    return {title:g.title,no:card?no:'',data:{settings:{...preset,mode:'fixed',artShift},frames:g.frames.slice(0,3)}};
+  });
+}
+const filename=(title,no)=>`${no?no+'-':''}${title}-${size_}${variant==='static'?'-静态':''}.jpg`;
+async function images(){
   if(busy)return;
-  const s=state.s,data={...job(),...(single?{paper}:{})};
-  const name=(s.mode==='fixed'?$('title').textContent:$('title').textContent+' '+s.mode)+(single?' '+paper+'.pdf':'.zip');
+  busy=true;buttons();notice();
+  try{
+    const list=multi?chosen():[{title:groups[0].title,no:groups[0].no.length===2?groups[0].no:'',data:job(),frame:active}];
+    const files=[];
+    for(const [i,item] of list.entries()){
+      $('download').textContent=list.length>1?`正在制作 ${i+1} / ${list.length}`:'正在制作';
+      files.push({name:filename(item.title,item.no),bytes:await picture(item.data,{variant,frame:item.frame??KEY[item.no]??0})});
+    }
+    files.length===1?hand(new Blob([files[0].bytes],{type:'image/jpeg'}),files[0].name):hand(zip(files),`纸上动画-${size_}-${files.length}张.zip`);
+  }catch(e){notice(e.message)}
+  finally{busy=false;buttons()}
+}
+async function calibrate(){
+  if(busy)return;
+  busy=true;buttons();notice();
+  try{
+    const files=[];
+    for(const which of ['A','B'])files.push({name:`CAL-${which}-${size_}.jpg`,bytes:await picture(job(),{calibration:which})});
+    hand(zip(files),`校准片-${size_}.zip`);
+  }catch(e){notice(e.message)}
+  finally{busy=false;buttons()}
+}
+async function save(single,sheet=paper){
+  if(busy)return;
+  const s=state.s,data={...job(),...(single?{paper:sheet}:{})};
+  const name=(s.mode==='fixed'?$('title').textContent:$('title').textContent+' '+s.mode)+(single?' '+sheet+'.pdf':'.zip');
   busy=true;buttons();notice();
   try{
     const url=URL.createObjectURL(await (await request('/export',data)).blob()),a=document.createElement('a');
@@ -552,7 +638,14 @@ async function save(single){
   }catch(e){notice(e.message)}
   finally{busy=false;buttons()}
 }
-$('download').onclick=()=>save(true);$('bundle').onclick=()=>save(false);
+$('download').onclick=()=>film==='own'?images():save(true);
+$('bundle').onclick=()=>save(false);$('pdf').onclick=()=>save(true,'A4');$('calibrate').onclick=calibrate;
+all('#sizes button').forEach(b=>b.onclick=()=>{size_=b.dataset.size;sheets()});
+all('#variants button').forEach(b=>b.onclick=()=>{variant=b.dataset.variant;sheets()});
+$('ruler').oninput=sheets;
+$('multi').onclick=()=>{multi=!multi;$('multi').setAttribute('aria-pressed',multi);$('multi').textContent=multi?'退出多选':'选多张一起下载';if(multi)picked.add(groups[0].no);picks()};
+$('pickAll').onclick=()=>{all('#shelf button').forEach(b=>picked.add(b.dataset.no));picks()};
+$('pickNone').onclick=()=>{picked.clear();picks()};
 
 advisor.init();
 Promise.all(['preset.json','cards/cards.json'].map(u=>fetch(u).then(r=>r.json()))).then(async([p,list])=>{
@@ -567,5 +660,3 @@ Promise.all(['preset.json','cards/cards.json'].map(u=>fetch(u).then(r=>r.json())
   setInterval(listen,1500);document.addEventListener('visibilitychange',listen);
   const b=$('shelf').querySelector('[aria-pressed=true]');$('shelf').scrollLeft=b.offsetLeft-$('shelf').offsetLeft-150;
 }).catch(()=>notice('卡片没有载入，请刷新页面。'));
-// KG print files live on this computer, so the public static page has no such link.
-if(typeof engine==='undefined')document.getElementById('kgLink').hidden=false;

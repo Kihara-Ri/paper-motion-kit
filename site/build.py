@@ -44,7 +44,7 @@ def build(out):
         if any(out.iterdir()) and not (out/"worker.js").exists():
             raise SystemExit(f"{out} is not a previous build")
         shutil.rmtree(out)
-    shutil.copytree(ROOT/"papermotion/studio", out, ignore=shutil.ignore_patterns(".DS_Store", "kg.*"))
+    shutil.copytree(ROOT/"papermotion/studio", out, ignore=shutil.ignore_patterns(".DS_Store"))
     for name in ("engine.js", "worker.js"):
         shutil.copy(HERE/name, out/name)
     page = (out/"index.html").read_text(encoding="utf-8")
@@ -67,7 +67,7 @@ def build(out):
     with zipfile.ZipFile(runtime/"papermotion.zip", "w", zipfile.ZIP_DEFLATED) as z:
         for file in sorted((ROOT/"papermotion").glob("*.py")):
             z.write(file, f"papermotion/{file.name}")
-        for name in ("preset.json", "cards/cards.json"):
+        for name in ("preset.json", "cards/cards.json", "srgb.icc"):
             z.write(ROOT/"papermotion/studio"/name, "papermotion/studio/"+name)
     size = sum(p.stat().st_size for p in out.rglob("*") if p.is_file())
     print(f"{out}  {size/1e6:.1f} MB")
