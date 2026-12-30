@@ -19,7 +19,7 @@ const advisor=(()=>{
   }
   function idle(){waiting('还不能检查','先把参数改好，画面出来以后会自动检查。');flag('还不能检查','先把参数改好')}
   function queue(data,rev){
-    clearTimeout(timer);waiting('正在检查','第一次要载入模型，可能需要十几秒。');
+    clearTimeout(timer);waiting('正在检查',online?'第一次要载入检查程序，可能需要十几秒。':'第一次要载入模型，可能需要十几秒。');
     timer=setTimeout(()=>{if(rev!==revision)return;pending={data,rev};run()},450);
   }
   async function run(){
@@ -48,7 +48,7 @@ const advisor=(()=>{
       `另外试了 ${options.length-1} 个方案，都没有明显更清楚，保持现在就行。`;
     el('explain').textContent=(current.mode==='fixed'?
       `膜的参数不变，方案只是把整组画左右挪一点，不会裁掉边缘。现在挪了 ${api.shift.toFixed(3)} mm。`:'只在现在这种膜里比较。换了条纹，就要重新印膜。')+
-      '损失越低越好，SSIM 越高越好，VGG 以百万为单位。'+(full?'':'这台电脑没有装 VGG 模型，只比较了局部误差和 MSE。')+'结果按膜贴得正好来算，只供试印参考。';
+      '损失越低越好，SSIM 越高越好，VGG 以百万为单位。'+(full?'':(online?'网页版':'这台电脑')+'没有装 VGG 模型，只比较了局部误差和 MSE。')+'结果按膜贴得正好来算，只供试印参考。';
     el('undo').hidden=!prev;el('assessment').hidden=false;
     show(best);
   }

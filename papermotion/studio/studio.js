@@ -35,7 +35,9 @@ const validCount=()=>Number.isInteger(count())&&count()>=2&&count()<=8;
 
 function notice(msg=''){$('alert').textContent=msg;$('alert').hidden=!msg}
 $('alert').onclick=()=>notice();
+const online=typeof engine==='object';                   // the published page brings its own Python, see site/
 async function request(url,body){
+  if(online)return engine.request(url,body);
   let res;
   try{res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}
   catch{throw Error('连不上本地程序。请确认终端里的工作室还开着。')}
@@ -149,7 +151,7 @@ function shelf(){
   }
 }
 function choose(group){
-  if(location.search)history.replaceState(null,'','/');
+  if(location.search)history.replaceState(null,'',location.pathname);
   const t=track(),order=all('#shelf button').map(b=>b.dataset.no),from=order.indexOf(groups[t].no),to=order.indexOf(group.no);
   const moved=from!==to&&sendOff(to>from?1:-1),dir=to>from?1:-1;
   groups[t]=group;active=0;advisor.shift=0;$('step').value=0;
@@ -179,7 +181,7 @@ function openPlan(p){
   view=p.view;press(all('#views button'),b=>b.dataset.view===view);
   tab('make');machine(s.artShift||0,true);follow();
   if(moved)reveal($('title'),28*dir);
-  history.replaceState(null,'','/?plan='+p.id);
+  history.replaceState(null,'','?plan='+p.id);
 }
 let reported='';
 async function report(there){                          // lets an AI answer "这套" and "我刚调的"
@@ -192,7 +194,7 @@ async function report(there){                          // lets an AI answer "这
 }
 let lastShown=null;
 async function listen(){
-  if(document.hidden)return;
+  if(document.hidden||online)return;
   try{
     const got=await (await fetch('/plans.json?page')).json();
     const key=list=>list.map(p=>p.id+p.created).join();
@@ -296,7 +298,7 @@ function schedule(applied=false){
 function buttons(){
   const ok=$('ready').textContent==='已生成'&&!busy;
   $('download').disabled=$('bundle').disabled=!ok;
-  $('download').textContent=busy?'正在制作':ok?'下载打印稿':$('ready').textContent==='未更新'?'改好参数后可下载':'正在准备';
+  $('download').textContent=busy?'正在制作':ok?'下载打印稿':$('ready').textContent==='未更新'?'改好参数后可下载':online&&!engine.ready?'正在载入制版程序':'正在准备';
 }
 function size(){
   const {s,interlaced:p}=state;

@@ -4,11 +4,17 @@
 
 把几张画切成细条印在一张纸上，盖上一张黑条纹的膜，轻轻一推，画就动起来。这个工具负责中间的部分：选图、预览、检查哪里会糊，然后给出能直接打印的 PDF。
 
+**[直接打开网页版](https://kihara-ri.github.io/paper-motion-kit/)**，不用安装。
+
 *Paper Motion Kit turns a few drawings into a printable barrier-grid (scanimation) card: preview it in a local web studio, check legibility, and download a true-to-size PDF. The interface and docs are in Chinese.*
 
 ![工作室：上半张盖着膜](docs/studio-half.png)
 
 ## 开始
+
+[网页版](https://kihara-ri.github.io/paper-motion-kit/)能选卡、导入图片、检查和下载打印稿。计算都在你的浏览器里完成，图片不会上传。第一次打开要载入约 15 MB 的制版程序，动画会先出现。
+
+要接上 AI，或使用命令行，就装在自己的电脑上。
 
 需要 Python 3.11 或更新版本。
 
@@ -60,6 +66,7 @@ python -m papermotion studio
 | `examples/` `profiles/` | 命令行工程和膜、封套的规格 |
 | `output/` | 试印稿、样张和实验数据 |
 | `experiments/` | 清晰度实验 |
+| `site/` | 把工作室做成网页版 |
 | `a6-*` `lenticular-proof/` `slit-sleeve-orchard/` | 早期试验的脚本 |
 
 ## 测试
@@ -68,6 +75,8 @@ python -m papermotion studio
 python -m pip install -e '.[test]'
 python -m unittest discover -s tests
 ~~~
+
+网页版用 `python site/build.py build/site` 生成，推送到 `main` 后由 GitHub Actions 发布，测试是 `tests/site.cjs`。
 
 网页测试另需 Node、Playwright 和 Chrome，运行方法写在 `tests/*.cjs` 开头。
 
