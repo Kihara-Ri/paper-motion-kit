@@ -10,6 +10,7 @@ __pycache__/
 /build/
 /plans/
 /idea-cards/preview/
+/output/kg/
 /output/pdf/
 /output/studio/**/*.png
 /output/studio/**/*.zip
