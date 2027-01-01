@@ -21,17 +21,10 @@ const inputs=all('#custom input');
 const defaults=Object.fromEntries(inputs.map(el=>[el.id,el.value]));
 let preset, cards=[], film='own', first='slide', second='', paper='A4';
 let groups=[], mine=[null,null], active=0, view='clean', editing=false;
-const ABOUT={                                          // size names are what photo labs call them, not a brand
-  KG:'152 × 102 mm，常说的 6 寸照片（约 4×6 英寸）。日本叫 KG，如しまうまプリント用 FUJICOLOR 相纸。',
-  L:'127 × 89 mm，5 寸照片。光栅版把整张卡缩到约 85%，条纹周期不变，膜会比纸大一圈。',
-  '2L':'178 × 127 mm，7 寸照片。卡片四周留白较多，要自己裁。',
-  hagaki:'148 × 100 mm，日本明信片。选“冲印设置与校准”可应用罗森固定边距预设；白边由机器决定。',
-  A4:'210 × 297 mm，常见的打印纸，也可冲 A4 相纸。一张放一个画面，要自己裁。'
-};
+let catalog=[], paperById={};
 let size_='KG', variant='raster', multi=false;
 const EXAMPLES=['06','13','15','16','17','24'];        // what visitors of the public page get; they bring their own
-const picked=new Set(), KEY={17:2,18:2,19:2,23:2,27:2};  // the frame a still card shows
-const PAPER={KG:[152,102],L:[127,89],'2L':[178,127],hagaki:[148,100],A4:[297,210]};
+const picked=new Set(), KEY={17:2,18:2,19:2,23:2,27:2};
 let sent=[], touched=false, shown=0, state, revision=0, timer, playing, busy=false;
 
 const mode=()=>film==='own'?'fixed':!second?first:first==='slide'&&second==='slide'?'nested':first+'-'+second;
@@ -318,7 +311,7 @@ function schedule(applied=false){
 function buttons(){
   const ok=$('ready').textContent==='已生成'&&!busy;
   $('bundle').disabled=$('pdf').disabled=!ok;
-  $('download').disabled=!ok||film==='own'&&(!validScale()||multi&&!picked.size||variant==='raster'&&!fits(size_));
+  $('download').disabled=!ok||film==='own'&&(!validScale()||multi&&!picked.size);
   if(!busy)$('download').textContent=ok?label():$('ready').textContent==='未更新'?'改好参数后可下载':online&&!engine.ready?'正在载入制版程序':'正在准备';
 }
 function size(){
@@ -564,14 +557,32 @@ for(const id of ['files','file'])$(id).onchange=async()=>{const list=[...$(id).f
 /* downloads */
 const LAWSON_RULER=93.87124536811292;
 const rulerBySize={};
-const scale=()=>$('ruler').valueAsNumber/100;
-const validScale=()=>Number.isFinite(scale())&&scale()>=(size_==='hagaki'?.85:.95)&&scale()<=(size_==='hagaki'?1.08:1.05);
-const fits=paper=>paper==='L'||paper==='hagaki'||PAPER[paper][0]>=145/scale()-6&&PAPER[paper][1]>=105/scale()-6;   // as in photo.py
+const rulerLength=(paper=size_)=>paperById[paper]?.mm[0]<120?50:100;
+const scale=()=>$('ruler').valueAsNumber/rulerLength();
+const validScale=()=>Number.isFinite(scale())&&scale()>=.85&&scale()<=1.08;
+const smallPaper=paper=>paperById[paper]?.mm.some((v,i)=>v<[145,105][i]/(scale()||1)-6);
 function label(){
   if(film!=='own')return '下载打印稿';
   if(!validScale())return '请填写有效的横尺实测值';
   if(multi)return picked.size?`下载 ${picked.size} 张图片（ZIP）`:'在下面点选卡片';
-  return variant==='raster'&&!fits(size_)?'这个尺寸放不下光栅卡':'下载图片';
+  return '下载图片';
+}
+function filterPapers(){
+  const category=$('paperCategory').value,region=$('paperRegion').value;
+  const list=catalog.filter(p=>(category==='all'||p.categories.includes(category))&&(region==='all'||p.regions.includes(region)))
+    .sort((a,b)=>a.mm[0]*a.mm[1]-b.mm[0]*b.mm[1]);
+  const sel=$('paperSizeSelect');
+  sel.replaceChildren(new Option(`选择尺寸（${list.length} 项）`,''));
+  for(const p of list)sel.add(new Option(`${p.label} · ${p.mm.join('×')} mm`,p.id));
+  sel.value=list.some(p=>p.id===size_)?size_:'';
+  $('catalogCount').textContent=`· ${catalog.length} 种`;
+}
+function choosePaper(id){
+  if(!paperById[id]||id===size_)return;
+  rulerBySize[size_]=$('ruler').value;
+  size_=id;$('ruler').value=rulerBySize[size_]??rulerLength();
+  if(id==='hagaki')$('lab').open=true;
+  sheets();
 }
 function picks(){
   all('#shelf button').forEach(b=>b.classList.toggle('picked',multi&&film==='own'&&picked.has(b.dataset.no)));
@@ -582,16 +593,23 @@ function sheets(){                                     // the print panel follow
   const own=film==='own';
   $('sheets').hidden=$('lab').hidden=$('pdf').hidden=!own;$('papers').hidden=own;
   press(all('#sizes button'),b=>b.dataset.size===size_);press(all('#variants button'),b=>b.dataset.variant===variant);
-  all('#sizes button').forEach(b=>b.classList.toggle('no',variant==='raster'&&!fits(b.dataset.size)));
-  $('about').textContent=ABOUT[size_];$('filmCheck').hidden=variant!=='raster';
+  const selected=paperById[size_];
+  if(!selected)return;
+  filterPapers();
+  $('paperSelectedTitle').textContent=selected.label;
+  $('paperSelectedSpecs').textContent=`${selected.mm.join(' × ')} mm · ${selected.mm.map(v=>Math.round(v*300/25.4)).join(' × ')} px · ${selected.aliases}`;
+  $('about').textContent=selected.note;
+  $('paperSource').href=selected.sources[0];
+  $('filmCheck').hidden=variant!=='raster';
   const hagaki=size_==='hagaki';
   $('hagakiHelp').hidden=!hagaki;
   $('labHint').hidden=hagaki;
-  $('ruler').min=hagaki?85:95;$('ruler').max=hagaki?108:105;
+  $('rulerLabel').textContent=rulerLength()+' mm 横尺实测';
+  $('ruler').min=rulerLength()*.85;$('ruler').max=rulerLength()*1.08;
   $('scaleReadout').textContent=validScale()?`缩放 ${(scale()*100).toFixed(4)}% · 制版周期 ${(1.768/scale()).toFixed(5)} mm（目标实印 1.768 mm）`:'请填写范围内的有效值。';
   $('calibrate').disabled=!validScale();
   $('print').textContent=!own?'打印时选“实际大小 100%”，印好先量一下 100 mm 标尺。':
-    variant==='raster'&&!fits(size_)?'145 × 105 mm 的卡放不进去，缩小会对不上膜。换大一号，或下载静态版。':'每张图一个 JPEG 文件，印一张纸。';
+    variant==='raster'&&smallPaper(size_)&&size_!=='hagaki'?'小纸面自动缩小原始画面，再重新交错条纹；实物光栅周期不变。':'每张图一个 JPEG 文件，印一张纸。';
   picks();
 }
 function hand(blob,name){
@@ -599,7 +617,7 @@ function hand(blob,name){
   a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
 async function picture(data,sheet){
-  const res=await request('/export',{...data,sheet:{paper:size_,ruler:$('ruler').valueAsNumber,...sheet}});
+  const res=await request('/export',{...data,sheet:{paper:size_,ruler:scale()*100,...sheet}});
   return new Uint8Array(await (await res.blob()).arrayBuffer());
 }
 function chosen(){                                     // every picked card, as it would be asked for
@@ -650,12 +668,9 @@ async function save(single,sheet=paper){
 }
 $('download').onclick=()=>film==='own'?images():save(true);
 $('bundle').onclick=()=>save(false);$('pdf').onclick=()=>save(true,'A4');$('calibrate').onclick=calibrate;
-all('#sizes button').forEach(b=>b.onclick=()=>{
-  if(size_===b.dataset.size)return;
-  rulerBySize[size_]=$('ruler').value;
-  size_=b.dataset.size;$('ruler').value=rulerBySize[size_]??100;sheets();
-  if(size_==='hagaki')$('lab').open=true;
-});
+all('#sizes button').forEach(b=>b.onclick=()=>choosePaper(b.dataset.size));
+$('paperCategory').onchange=$('paperRegion').onchange=filterPapers;
+$('paperSizeSelect').onchange=()=>choosePaper($('paperSizeSelect').value);
 $('lawsonPreset').onclick=()=>{$('ruler').value=LAWSON_RULER;variant='raster';sheets()};
 all('#variants button').forEach(b=>b.onclick=()=>{variant=b.dataset.variant;sheets()});
 $('ruler').oninput=sheets;
@@ -664,8 +679,8 @@ $('pickAll').onclick=()=>{all('#shelf button').forEach(b=>picked.add(b.dataset.n
 $('pickNone').onclick=()=>{picked.clear();picks()};
 
 advisor.init();
-Promise.all(['preset.json','cards/cards.json'].map(u=>fetch(u).then(r=>r.json()))).then(async([p,list])=>{
-  preset=p;cards=list;
+Promise.all(['preset.json','cards/cards.json','paper-sizes.json'].map(u=>fetch(u).then(r=>r.json()))).then(async([p,list,papers])=>{
+  preset=p;cards=list;catalog=papers;paperById=Object.fromEntries(papers.map(x=>[x.id,x]));filterPapers();
   const by=slug=>cards.find(c=>c.slug===slug);
   groups=[fromCard(by('train')),fromCard(by('snow'))];
   shelf();

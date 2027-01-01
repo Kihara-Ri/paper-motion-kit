@@ -168,3 +168,16 @@ button:disabled{opacity:.5;cursor:default}.go:disabled{opacity:1;background:#5B6
 @media(min-width:821px) and (min-height:761px){
   .print{max-height:64dvh;min-height:0;overflow:auto;overscroll-behavior:contain}
 }
+/* Keep everyday options at the top; full catalog uses compact native controls. */
+#paperCatalog{margin:4px 0 8px}
+#catalogCount{font-weight:400;color:#536079;font-size:12px}
+.paper-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.paper-filters label,.paper-picker-label{font-size:12px;color:#3A4660}
+#paperCatalog select{width:100%;min-width:0;max-width:100%;padding:7px 5px;border:1px solid #D0D6E0;border-radius:6px;background:white;font:inherit;font-size:14px;color:var(--ink)}
+#paperSizeSelect{margin:3px 0 7px}
+#paperSelection{border:1px solid #D9DEE6;border-radius:7px;padding:8px 9px;margin:0 0 10px;font-size:13px;overflow-wrap:anywhere}
+#paperSelection b,#paperSelection span{display:block}
+#paperSelectedSpecs{color:#536079;font-size:12px;font-variant-numeric:tabular-nums}
+#paperSelection #about{margin:4px 0 2px}
+#paperSource{font-size:12px;color:inherit}
+#rulerLabel{font-weight:500}

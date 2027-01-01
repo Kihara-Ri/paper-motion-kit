@@ -67,7 +67,7 @@ def build(out):
     with zipfile.ZipFile(runtime/"papermotion.zip", "w", zipfile.ZIP_DEFLATED) as z:
         for file in sorted((ROOT/"papermotion").glob("*.py")):
             z.write(file, f"papermotion/{file.name}")
-        for name in ("preset.json", "cards/cards.json", "srgb.icc"):
+        for name in ("preset.json", "cards/cards.json", "srgb.icc", "paper-sizes.json"):
             z.write(ROOT/"papermotion/studio"/name, "papermotion/studio/"+name)
     size = sum(p.stat().st_size for p in out.rglob("*") if p.is_file())
     print(f"{out}  {size/1e6:.1f} MB")

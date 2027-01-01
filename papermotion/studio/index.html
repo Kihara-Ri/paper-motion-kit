@@ -148,7 +148,17 @@
           <button data-size="hagaki" aria-pressed="false"><b>明信片</b><span>148×100</span></button>
           <button data-size="A4" aria-pressed="false"><b>A4</b><span>297×210</span></button>
         </div>
-        <p id="about"></p>
+        <details id="paperCatalog">
+          <summary>更多国际规格 <span id="catalogCount"></span></summary>
+          <div class="paper-filters">
+            <label>用途<select id="paperCategory"><option value="all">全部</option><option value="photo">照片相纸</option><option value="postcard">明信片</option><option value="paper">普通纸</option></select></label>
+            <label>地区<select id="paperRegion"><option value="all">全球</option><option value="iso">国际 ISO / UPU</option><option value="jp">日本</option><option value="cn">中国</option><option value="na">北美</option><option value="europe">欧洲</option><option value="asia">其他亚洲 / R 系列</option><option value="latin">拉丁美洲</option><option value="oceania">澳大利亚 / 新西兰</option></select></label>
+          </div>
+          <label class="paper-picker-label" for="paperSizeSelect">选择规格</label>
+          <select id="paperSizeSelect" aria-describedby="catalogHelp"></select>
+          <p id="catalogHelp">以毫米或精确英寸选择。近似尺寸不合并；实际相纸以店家的规格为准。邮资尺寸不是邮寄资格保证。 <a href="https://github.com/Kihara-Ri/paper-motion-kit/blob/main/docs/paper-sizes.md" target="_blank" rel="noopener">完整规格与来源</a></p>
+        </details>
+        <div id="paperSelection" aria-live="polite"><b id="paperSelectedTitle"></b><span id="paperSelectedSpecs"></span><p id="about"></p><a id="paperSource" href="#" target="_blank" rel="noopener">尺寸来源</a></div>
         <div class="chips" id="variants" role="group" aria-label="版本">
           <button data-variant="raster" aria-pressed="true">光栅版（盖膜）</button><button data-variant="static" aria-pressed="false">静态版</button>
         </div>
@@ -171,9 +181,9 @@
           <p>2027-01-01 实印效果已确认良好，适用于相同机器、明信片纸与左侧设置。换机器先校准；不要重复补偿。画面铺满文件，源图比例不同时边缘可能裁切。</p>
           <p><a href="https://www.lawson.co.jp/service/others/multicopy/" target="_blank" rel="noopener">罗森官方说明</a> · <a href="https://jp.sharp/multicopy/nps/sp/manual/index_a.html" target="_blank" rel="noopener">PDF 原寸打印</a></p>
         </div>
-        <div class="grid"><label>100 mm 横尺实测<span><input id="ruler" type="number" value="100" min="95" max="105" step="any"> mm</span></label></div>
+        <div class="grid"><label><strong id="rulerLabel">100 mm 横尺实测</strong><span><input id="ruler" type="number" value="100" min="95" max="105" step="any"> mm</span></label></div>
         <p id="scaleReadout" aria-live="polite"></p>
-        <p>先下载校准片，用同一设置打印，量 100 mm 标线的实际长度。输入实测值后重新下载光栅图；条纹周期自动反向补偿。PDF 若按原寸打印，不套用 JPEG 补偿。</p>
+        <p>先下载校准片，用同一设置打印，量校准片标注的 100 mm（小尺寸为 50 mm）标线的实际长度。输入实测值后重新下载光栅图；条纹周期自动反向补偿。PDF 若按原寸打印，不套用 JPEG 补偿。</p>
         <button id="calibrate" class="link">下载两张校准片</button>
       </details>
       <button id="pdf" class="link" disabled>A4 PDF 打印稿</button>

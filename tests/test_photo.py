@@ -24,12 +24,29 @@ class PhotoTest(unittest.TestCase):
             self.assertTrue((row[inked].argmax(1) == ids[inked]).all(), paper)
 
     def test_scale_and_calibration(self):
-        for bad in (.9, 1.1):
+        for bad in (.84, 1.09):
             with self.assertRaises(ValueError):
                 photo.sheet(FIXED, FRAMES, "KG", scale=bad)
         for which in "AB":
             self.assertEqual(photo.calibration("hagaki", which, 1.012).size, photo.pixels("hagaki"))
             self.assertEqual(photo.calibration("L", which).size, photo.pixels("L"))
+
+    def test_catalog_sizes_and_calibration(self):
+        self.assertGreaterEqual(len(photo.PAPERS), 50)
+        self.assertEqual(len(set(photo.PAPERS.values())), len(photo.PAPERS))
+        self.assertEqual(photo.PAPERS["4x6"], (152.4, 101.6))
+        self.assertEqual(photo.pixels("4x6"), (1800, 1200))
+        self.assertEqual(photo.PAPERS["ISO-B5"], (250, 176))
+        self.assertEqual(photo.PAPERS["JIS-B5"], (257, 182))
+        self.assertEqual(photo.pixels("Letter"), (3300, 2550))
+        for paper in ("A7", "square89", "DSC", "4x6", "ISO-B5", "JIS-B5", "Letter", "A3", "Tabloid"):
+            for which in ("A", "B"):
+                self.assertEqual(photo.calibration(paper, which, .94).size, photo.pixels(paper))
+        for paper in ("A7", "square89", "4x6"):
+            row=np.asarray(photo.sheet(FIXED, FRAMES, paper, scale=.94))[photo.pixels(paper)[1]//2]
+            ids=photo.stripe_ids(len(row), FIXED["pitch"]/.94)
+            inked=(row<250).any(1)
+            self.assertTrue((row[inked].argmax(1)==ids[inked]).all(), paper)
 
     def test_lawson_measured_preset(self):
         scale = 0.9387124536811292

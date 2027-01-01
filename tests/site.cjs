@@ -37,6 +37,28 @@ try{
   await page.click('#sizes [data-size=KG]');assert.equal(await page.inputValue('#ruler'),'100');
   await page.click('#sizes [data-size=hagaki]');assert.ok(Math.abs(Number(await page.inputValue('#ruler'))-93.87124536811292)<1e-8);
   await page.click('#sizes [data-size=KG]');
+  await page.click('#paperCatalog summary');
+  await page.selectOption('#paperCategory','photo');await page.selectOption('#paperRegion','na');
+  assert.equal(await page.locator('#paperSizeSelect option[value="4x6"]').count(),1);
+  assert.equal(await page.locator('#paperSizeSelect option[value="hagaki"]').count(),0);
+  await page.selectOption('#paperSizeSelect','4x6');
+  assert.match(await page.textContent('#paperSelectedSpecs'),/152.4 × 101.6 mm.*1800 × 1200 px/);
+  const us=await pull('#download',/^13-山手线-4x6\.jpg$/);
+  assert.equal(us.readUInt16BE(0),0xFFD8);
+  const dims=await page.evaluate(async bytes=>{
+    const bmp=await createImageBitmap(new Blob([new Uint8Array(bytes)],{type:'image/jpeg'}));
+    const dims=[bmp.width,bmp.height];bmp.close();return dims;
+  },Array.from(us));
+  assert.deepEqual(dims,[1800,1200]);
+  await page.selectOption('#paperCategory','paper');await page.selectOption('#paperRegion','iso');
+  await page.selectOption('#paperSizeSelect','ISO-B5');assert.match(await page.textContent('#paperSelectedSpecs'),/250 × 176 mm/);
+  await page.selectOption('#paperRegion','jp');await page.selectOption('#paperSizeSelect','JIS-B5');assert.match(await page.textContent('#paperSelectedSpecs'),/257 × 182 mm/);
+  await page.selectOption('#paperRegion','iso');await page.selectOption('#paperSizeSelect','A7');
+  assert.match(await page.textContent('#rulerLabel'),/50 mm/);assert.equal(await page.inputValue('#ruler'),'50');
+  await page.fill('#ruler','47');assert.match(await page.textContent('#scaleReadout'),/94.0000%/);
+  assert.equal((await pull('#calibrate',/^校准片-A7\.zip$/)).subarray(0,2).toString(),'PK');
+  await page.click('#sizes [data-size=KG]');assert.equal(await page.inputValue('#ruler'),'100');
+  await page.click('#paperCatalog summary');
   const pdf=await pull('#pdf',/^山手线 A4\.pdf$/);assert.equal(pdf.subarray(0,5).toString(),'%PDF-');
   const zip=await pull('#bundle',/\.zip$/);assert.equal(zip.subarray(0,2).toString(),'PK');
   if(process.env.OUT){fs.writeFileSync(process.env.OUT+'/site.pdf',pdf);fs.writeFileSync(process.env.OUT+'/site.zip',zip)}
@@ -61,6 +83,11 @@ try{
   await page.click('[data-film=custom]');await ready();assert.equal(await page.textContent('#ready'),'已生成');
   await page.reload();await ready();assert.ok(await page.isHidden('#alert'));
   await page.setViewportSize({width:375,height:812});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await page.click('#paperCatalog summary');
+  await page.selectOption('#paperCategory','photo');await page.selectOption('#paperRegion','oceania');
+  await page.selectOption('#paperSizeSelect','5x7');
+  assert.match(await page.textContent('#paperSelectedSpecs'),/177.8 × 127 mm/);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   assert.deepEqual(errors,[]);console.log('site ok');
 }finally{await browser.close();files.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
