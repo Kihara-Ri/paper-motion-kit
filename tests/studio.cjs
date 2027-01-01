@@ -76,7 +76,7 @@ assert.equal(await page.textContent('#title'),'我的动画');
 await click('#shelf [data-no="13"]');
 let [name,bytes]=await saved('#download');                 // one picture for one sheet
 assert.equal(name,'13-山手线-KG.jpg');assert.equal(bytes.readUInt16BE(0),0xFFD8);
-await click('#sizes [data-size=L]');assert.ok(await page.isDisabled('#download'));
+await click('#sizes [data-size=L]');[name,bytes]=await saved('#download');assert.equal(name,'13-山手线-L.jpg');
 await click('#variants [data-variant=static]');[name,bytes]=await saved('#download');assert.equal(name,'13-山手线-L-静态.jpg');
 await click('#variants [data-variant=raster]');await click('#sizes [data-size=KG]');
 await click('#multi');await click('#shelf [data-no="14"]');[name,bytes]=await saved('#download');

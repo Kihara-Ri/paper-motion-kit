@@ -25,6 +25,18 @@ try{
   assert.equal(await page.locator('#shelf button').count(),6);assert.ok(await page.isVisible('#shelf .add'));   // examples only
   const pull=async(sel,name)=>{const w=page.waitForEvent('download',{timeout:60000});await page.click(sel);const d=await w;assert.match(d.suggestedFilename(),name);return fs.readFileSync(await d.path())};
   const jpg=await pull('#download',/^13-山手线-KG\.jpg$/);assert.equal(jpg.readUInt16BE(0),0xFFD8);
+  await page.click('#sizes [data-size=hagaki]');
+  assert.ok(await page.isVisible('#lawsonPreset'));
+  await page.click('#lawsonPreset');
+  assert.match(await page.textContent('#scaleReadout'), /93.8712%.*1.88343/);
+  const hagaki=await pull('#download',/^13-山手线-hagaki\.jpg$/);
+  assert.equal(hagaki.readUInt16BE(0),0xFFD8);
+  await page.fill('#ruler','84');assert.ok(await page.isDisabled('#download'));
+  await page.click('#lawsonPreset');
+  const cal=await pull('#calibrate',/^校准片-hagaki\.zip$/);assert.equal(cal.subarray(0,2).toString(),'PK');
+  await page.click('#sizes [data-size=KG]');assert.equal(await page.inputValue('#ruler'),'100');
+  await page.click('#sizes [data-size=hagaki]');assert.ok(Math.abs(Number(await page.inputValue('#ruler'))-93.87124536811292)<1e-8);
+  await page.click('#sizes [data-size=KG]');
   const pdf=await pull('#pdf',/^山手线 A4\.pdf$/);assert.equal(pdf.subarray(0,5).toString(),'%PDF-');
   const zip=await pull('#bundle',/\.zip$/);assert.equal(zip.subarray(0,2).toString(),'PK');
   if(process.env.OUT){fs.writeFileSync(process.env.OUT+'/site.pdf',pdf);fs.writeFileSync(process.env.OUT+'/site.zip',zip)}

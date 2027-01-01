@@ -164,8 +164,16 @@
       <button id="download" class="go" disabled>正在准备</button>
       <p id="print"></p>
       <details id="lab"><summary>冲印设置与校准</summary>
-        <p>下单选同一尺寸，自動補正なし、白フチなし、日付印字なし。冲印可能放大裁边，先印校准片，量横尺，把实测值填在这里。</p>
-        <div class="grid"><label>横尺实测<span><input id="ruler" type="number" value="100" min="95" max="105" step="0.1"> mm</span></label></div>
+        <p id="labHint">下单选同一尺寸，自動補正なし、白フチなし、日付印字なし。冲印可能放大裁边，先印校准片，量横尺，把实测值填在这里。</p>
+        <div id="hagakiHelp" hidden>
+          <p><b>有边框打印 · 罗森</b>：明信片四边有机器固定边距。左侧「外接フィット」填满可打印区域，可能裁边；右侧「内接フィット」保留完整图片，可能额外留白。两者都不是原寸或真正无边距。</p>
+          <button id="lawsonPreset" class="quiet" type="button">应用罗森实印预设 · 93.8712 mm</button>
+          <p>2027-01-01 实印效果已确认良好，适用于相同机器、明信片纸与左侧设置。换机器先校准；不要重复补偿。画面铺满文件，源图比例不同时边缘可能裁切。</p>
+          <p><a href="https://www.lawson.co.jp/service/others/multicopy/" target="_blank" rel="noopener">罗森官方说明</a> · <a href="https://jp.sharp/multicopy/nps/sp/manual/index_a.html" target="_blank" rel="noopener">PDF 原寸打印</a></p>
+        </div>
+        <div class="grid"><label>100 mm 横尺实测<span><input id="ruler" type="number" value="100" min="95" max="105" step="any"> mm</span></label></div>
+        <p id="scaleReadout" aria-live="polite"></p>
+        <p>先下载校准片，用同一设置打印，量 100 mm 标线的实际长度。输入实测值后重新下载光栅图；条纹周期自动反向补偿。PDF 若按原寸打印，不套用 JPEG 补偿。</p>
         <button id="calibrate" class="link">下载两张校准片</button>
       </details>
       <button id="pdf" class="link" disabled>A4 PDF 打印稿</button>

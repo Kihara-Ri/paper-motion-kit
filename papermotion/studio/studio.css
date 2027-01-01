@@ -159,3 +159,12 @@ button:disabled{opacity:.5;cursor:default}.go:disabled{opacity:1;background:#5B6
 @keyframes left{to{transform:translateX(-100%)}}
 @keyframes right{to{transform:translateX(100%)}}
 @keyframes below{to{transform:translateY(100%)}}
+
+/* Expanded print calibration must not cover the film selector on desktop. */
+#hagakiHelp{border:1px solid #D9DEE6;border-radius:8px;padding:10px;margin:8px 0}
+#hagakiHelp a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+#lawsonPreset{width:100%;margin:5px 0;text-align:center;white-space:normal;font-size:13px}
+#scaleReadout{font-variant-numeric:tabular-nums;font-weight:600}
+@media(min-width:821px) and (min-height:761px){
+  .print{max-height:64dvh;min-height:0;overflow:auto;overscroll-behavior:contain}
+}

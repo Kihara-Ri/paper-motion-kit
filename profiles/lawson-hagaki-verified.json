@@ -1,0 +1,23 @@
+{
+  "paper_mm": [
+    148,
+    100
+  ],
+  "image_pixels": [
+    1748,
+    1181
+  ],
+  "estimated_printable_width_mm": 138.92944314480712,
+  "estimated_horizontal_scale": 0.9387124536811292,
+  "estimated_height_mm": 94.22,
+  "film_pitch_mm": 1.768,
+  "compensated_file_pitch_mm": 1.8834308558140969,
+  "ruler_mm_argument": 93.87124536811292,
+  "method": "Perspective fit to paper and printed image edges from initial photo; bottom edge partly covered by ruler. The resulting compensated design was later printed and visually accepted; measured dimensions remain estimates.",
+  "status": "user_validated_print_effect",
+  "verified_at": "2027-01-01T23:37:01+09:00",
+  "validation": "User confirmed the measured compensation version prints with very good optical effect. No independent post-print metrology or per-card validation.",
+  "service": "Lawson はがきプリント",
+  "print_region": "外接フィット（左）",
+  "rendering": "Full-page source frames; interlace again at compensated pitch, no extra border or caption."
+}

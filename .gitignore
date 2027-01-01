@@ -31,3 +31,6 @@ __pycache__/
 /examples/camera-shutter/open.png
 /examples/camera-shutter/sleeve-measurement.png
 .claude/
+
+/output/hagaki/
+/output/hagaki-*/

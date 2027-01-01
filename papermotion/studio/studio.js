@@ -23,9 +23,9 @@ let preset, cards=[], film='own', first='slide', second='', paper='A4';
 let groups=[], mine=[null,null], active=0, view='clean', editing=false;
 const ABOUT={                                          // size names are what photo labs call them, not a brand
   KG:'152 × 102 mm，常说的 6 寸照片（约 4×6 英寸）。日本叫 KG，如しまうまプリント用 FUJICOLOR 相纸。',
-  L:'127 × 89 mm，5 寸照片。放不下光栅卡，只能印静态版。',
+  L:'127 × 89 mm，5 寸照片。光栅版把整张卡缩到约 85%，条纹周期不变，膜会比纸大一圈。',
   '2L':'178 × 127 mm，7 寸照片。卡片四周留白较多，要自己裁。',
-  hagaki:'148 × 100 mm，日本明信片尺寸。高度只比卡面图案多 1 mm，裁边余量很小。',
+  hagaki:'148 × 100 mm，日本明信片。选“冲印设置与校准”可应用罗森固定边距预设；白边由机器决定。',
   A4:'210 × 297 mm，常见的打印纸，也可冲 A4 相纸。一张放一个画面，要自己裁。'
 };
 let size_='KG', variant='raster', multi=false;
@@ -318,7 +318,7 @@ function schedule(applied=false){
 function buttons(){
   const ok=$('ready').textContent==='已生成'&&!busy;
   $('bundle').disabled=$('pdf').disabled=!ok;
-  $('download').disabled=!ok||film==='own'&&(multi&&!picked.size||variant==='raster'&&!fits(size_));
+  $('download').disabled=!ok||film==='own'&&(!validScale()||multi&&!picked.size||variant==='raster'&&!fits(size_));
   if(!busy)$('download').textContent=ok?label():$('ready').textContent==='未更新'?'改好参数后可下载':online&&!engine.ready?'正在载入制版程序':'正在准备';
 }
 function size(){
@@ -562,10 +562,14 @@ $('upload').onclick=()=>$('files').click();
 for(const id of ['files','file'])$(id).onchange=async()=>{const list=[...$(id).files];$(id).value='';await bring(list,id==='file')};
 
 /* downloads */
-const scale=()=>$('ruler').valueAsNumber/100||1;
-const fits=paper=>PAPER[paper][0]>=145/scale()-6&&PAPER[paper][1]>=105/scale()-6;   // as in photo.py
+const LAWSON_RULER=93.87124536811292;
+const rulerBySize={};
+const scale=()=>$('ruler').valueAsNumber/100;
+const validScale=()=>Number.isFinite(scale())&&scale()>=(size_==='hagaki'?.85:.95)&&scale()<=(size_==='hagaki'?1.08:1.05);
+const fits=paper=>paper==='L'||paper==='hagaki'||PAPER[paper][0]>=145/scale()-6&&PAPER[paper][1]>=105/scale()-6;   // as in photo.py
 function label(){
   if(film!=='own')return '下载打印稿';
+  if(!validScale())return '请填写有效的横尺实测值';
   if(multi)return picked.size?`下载 ${picked.size} 张图片（ZIP）`:'在下面点选卡片';
   return variant==='raster'&&!fits(size_)?'这个尺寸放不下光栅卡':'下载图片';
 }
@@ -580,6 +584,12 @@ function sheets(){                                     // the print panel follow
   press(all('#sizes button'),b=>b.dataset.size===size_);press(all('#variants button'),b=>b.dataset.variant===variant);
   all('#sizes button').forEach(b=>b.classList.toggle('no',variant==='raster'&&!fits(b.dataset.size)));
   $('about').textContent=ABOUT[size_];$('filmCheck').hidden=variant!=='raster';
+  const hagaki=size_==='hagaki';
+  $('hagakiHelp').hidden=!hagaki;
+  $('labHint').hidden=hagaki;
+  $('ruler').min=hagaki?85:95;$('ruler').max=hagaki?108:105;
+  $('scaleReadout').textContent=validScale()?`缩放 ${(scale()*100).toFixed(4)}% · 制版周期 ${(1.768/scale()).toFixed(5)} mm（目标实印 1.768 mm）`:'请填写范围内的有效值。';
+  $('calibrate').disabled=!validScale();
   $('print').textContent=!own?'打印时选“实际大小 100%”，印好先量一下 100 mm 标尺。':
     variant==='raster'&&!fits(size_)?'145 × 105 mm 的卡放不进去，缩小会对不上膜。换大一号，或下载静态版。':'每张图一个 JPEG 文件，印一张纸。';
   picks();
@@ -640,7 +650,13 @@ async function save(single,sheet=paper){
 }
 $('download').onclick=()=>film==='own'?images():save(true);
 $('bundle').onclick=()=>save(false);$('pdf').onclick=()=>save(true,'A4');$('calibrate').onclick=calibrate;
-all('#sizes button').forEach(b=>b.onclick=()=>{size_=b.dataset.size;sheets()});
+all('#sizes button').forEach(b=>b.onclick=()=>{
+  if(size_===b.dataset.size)return;
+  rulerBySize[size_]=$('ruler').value;
+  size_=b.dataset.size;$('ruler').value=rulerBySize[size_]??100;sheets();
+  if(size_==='hagaki')$('lab').open=true;
+});
+$('lawsonPreset').onclick=()=>{$('ruler').value=LAWSON_RULER;variant='raster';sheets()};
 all('#variants button').forEach(b=>b.onclick=()=>{variant=b.dataset.variant;sheets()});
 $('ruler').oninput=sheets;
 $('multi').onclick=()=>{multi=!multi;$('multi').setAttribute('aria-pressed',multi);$('multi').textContent=multi?'退出多选':'选多张一起下载';if(multi)picked.add(groups[0].no);picks()};
